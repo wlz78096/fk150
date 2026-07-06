@@ -1,0 +1,293 @@
+2026/07/04 18:53:24 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/04 18:53:24 main.go:1194: fk150 starting on :82
+2026/07/04 18:53:24 main.go:1195:   VHD Path:      D:\vhd
+2026/07/04 18:53:24 main.go:1196:   Template Path: D:\mupan
+2026/07/04 18:53:24 main.go:1197:   Default Net:   nat
+2026/07/04 19:03:25 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/04 19:03:25 main.go:1194: fk150 starting on :82
+2026/07/04 19:03:25 main.go:1195:   VHD Path:      D:\vhd
+2026/07/04 19:03:25 main.go:1196:   Template Path: D:\mupan
+2026/07/04 19:03:25 main.go:1197:   Default Net:   nat
+2026/07/04 19:03:41 main.go:638: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 19:03:41 main.go:639: [Adream] Method: POST
+2026/07/04 19:03:41 main.go:640: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 19:03:41 main.go:641: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 19:03:41 main.go:642: [Adream] Query: VPSOP
+2026/07/04 19:03:41 main.go:664: [Adream] act=makevps id= cpdomain=
+2026/07/04 19:04:58 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/04 19:04:58 main.go:1194: fk150 starting on :82
+2026/07/04 19:04:58 main.go:1195:   VHD Path:      D:\vhd
+2026/07/04 19:04:58 main.go:1196:   Template Path: D:\mupan
+2026/07/04 19:04:58 main.go:1197:   Default Net:   nat
+2026/07/04 19:05:12 main.go:638: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 19:05:12 main.go:639: [Adream] Method: POST
+2026/07/04 19:05:12 main.go:640: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 19:05:12 main.go:641: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 19:05:12 main.go:642: [Adream] Query: VPSOP
+2026/07/04 19:05:12 main.go:664: [Adream] act=makevps id= cpdomain=
+2026/07/04 19:19:54 main.go:638: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 19:19:54 main.go:639: [Adream] Method: POST
+2026/07/04 19:19:54 main.go:640: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 19:19:54 main.go:641: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 19:19:54 main.go:642: [Adream] Query: VPSOP
+2026/07/04 19:19:54 main.go:664: [Adream] act=makevps id= cpdomain=
+2026/07/04 19:42:26 main.go:638: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 19:42:26 main.go:639: [Adream] Method: POST
+2026/07/04 19:42:26 main.go:640: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 19:42:26 main.go:641: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 19:42:26 main.go:642: [Adream] Query: VPSOP
+2026/07/04 19:42:26 main.go:664: [Adream] act=makevps id= cpdomain=
+2026/07/04 19:45:26 main.go:638: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 19:45:26 main.go:639: [Adream] Method: POST
+2026/07/04 19:45:26 main.go:640: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 19:45:26 main.go:641: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ezccce.vhdx vlanid:0 vpsname:ezccce]
+2026/07/04 19:45:26 main.go:642: [Adream] Query: VPSOP
+2026/07/04 19:45:26 main.go:664: [Adream] act=makevps id= cpdomain=
+2026/07/04 19:47:47 main.go:638: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 19:47:47 main.go:639: [Adream] Method: POST
+2026/07/04 19:47:47 main.go:640: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 19:47:47 main.go:641: [Adream] Body params: map[VPSOP: act:installos ip:192.168.23.12 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.23.12$255.255.255.0$192.168.23.1$223.5.5.5$223.6.6.6$NULL$nat# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.23.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win7-64.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ezccce.vhdx vpsname:ezccce]
+2026/07/04 19:47:47 main.go:642: [Adream] Query: VPSOP
+2026/07/04 19:47:47 main.go:664: [Adream] act=installos id= cpdomain=
+2026/07/04 19:47:47 main.go:342: [installOS] start: name=ezccce template=d:\mupan\win7-64.vhdx vhd=d:\vhd\ezccce.vhdx ip=192.168.23.12
+2026/07/04 19:47:47 main.go:360: [installOS] template resolved: d:\mupan\win7-64.vhdx
+2026/07/04 19:47:47 main.go:363: [installOS] stopping VM...
+2026/07/04 19:47:50 main.go:366: [installOS] VM stopped
+2026/07/04 19:47:50 main.go:385: [installOS] replacing system disk...
+2026/07/04 19:47:52 main.go:390: [installOS] disk replaced, granting permissions...
+2026/07/04 19:47:52 main.go:395: [installOS] building ip.iso...
+2026/07/04 19:47:53 main.go:432: [installOS] ip.iso built (Python): D:\vhd\ipiso\ezccce.iso
+2026/07/04 19:47:53 main.go:437: [installOS] mounting iso to VM...
+2026/07/04 19:47:54 main.go:442: [installOS] iso mounted successfully
+2026/07/04 19:47:54 main.go:450: [installOS] starting VM...
+2026/07/04 19:47:59 main.go:462: [installOS] completed successfully
+�ܾ����ʡ�
+2026/07/04 20:12:44 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/04 20:12:44 main.go:1253: fk150 starting on :82
+2026/07/04 20:12:44 main.go:1254:   VHD Path:      D:\vhd
+2026/07/04 20:12:44 main.go:1255:   Template Path: D:\mupan
+2026/07/04 20:12:44 main.go:1256:   Default Net:   nat
+2026/07/04 20:13:07 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:13:07 main.go:683: [Adream] Method: POST
+2026/07/04 20:13:07 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:13:07 main.go:685: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxram:4096 maxspace:30 switchname:nat switchname2: vhdpath:d:\vhd\ceshiezz.vhdx vpsname:ceshiezz]
+2026/07/04 20:13:07 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:13:07 main.go:708: [Adream] act=makevps id= cpdomain=
+2026/07/04 20:13:08 main.go:801: [makevps] error: d:\vhd\ceshiezz.vhdx 文件已存在
+2026/07/04 20:13:32 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:13:32 main.go:683: [Adream] Method: POST
+2026/07/04 20:13:32 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:13:32 main.go:685: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:1612]
+2026/07/04 20:13:32 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:13:32 main.go:708: [Adream] act=list id=1612 cpdomain=www.bovps.com
+2026/07/04 20:18:34 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:18:34 main.go:683: [Adream] Method: POST
+2026/07/04 20:18:34 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:18:34 main.go:685: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 20:18:34 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:18:34 main.go:708: [Adream] act=makevps id= cpdomain=
+2026/07/04 20:18:35 main.go:801: [makevps] error: d:\vhd\ceshiezz.vhdx 文件已存在
+2026/07/04 20:25:07 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:25:07 main.go:683: [Adream] Method: POST
+2026/07/04 20:25:07 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:25:07 main.go:685: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 20:25:07 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:25:07 main.go:708: [Adream] act=makevps id= cpdomain=
+2026/07/04 20:25:38 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:25:38 main.go:683: [Adream] Method: POST
+2026/07/04 20:25:38 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:25:38 main.go:685: [Adream] Body params: map[VPSOP: act:installos ip:192.168.23.11 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.23.11$255.255.255.0$192.168.23.1$223.5.5.5$223.6.6.6$NULL$nat# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.23.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win10.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshiezz.vhdx vpsname:ceshiezz]
+2026/07/04 20:25:38 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:25:38 main.go:708: [Adream] act=installos id= cpdomain=
+2026/07/04 20:25:38 main.go:386: [installOS] start: name=ceshiezz template=d:\mupan\win10.vhdx vhd=d:\vhd\ceshiezz.vhdx ip=192.168.23.11
+2026/07/04 20:25:38 main.go:404: [installOS] template resolved: d:\mupan\win10.vhdx
+2026/07/04 20:25:38 main.go:407: [installOS] stopping VM...
+2026/07/04 20:25:41 main.go:410: [installOS] VM stopped
+2026/07/04 20:25:41 main.go:429: [installOS] replacing system disk...
+2026/07/04 20:25:43 main.go:434: [installOS] disk replaced, granting permissions...
+2026/07/04 20:25:43 main.go:439: [installOS] building ip.iso...
+2026/07/04 20:25:44 main.go:476: [installOS] ip.iso built (Python): D:\vhd\ipiso\ceshiezz.iso
+2026/07/04 20:25:44 main.go:481: [installOS] mounting iso to VM...
+2026/07/04 20:25:45 main.go:486: [installOS] iso mounted successfully
+2026/07/04 20:25:45 main.go:494: [installOS] starting VM...
+2026/07/04 20:25:50 main.go:506: [installOS] completed successfully
+2026/07/04 20:47:12 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:47:12 main.go:683: [Adream] Method: POST
+2026/07/04 20:47:12 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:47:12 main.go:685: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 20:47:12 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:47:12 main.go:708: [Adream] act=makevps id= cpdomain=
+2026/07/04 20:54:14 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:54:14 main.go:683: [Adream] Method: POST
+2026/07/04 20:54:14 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:54:14 main.go:685: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 20:54:14 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:54:14 main.go:708: [Adream] act=makevps id= cpdomain=
+2026/07/04 20:55:00 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:55:00 main.go:683: [Adream] Method: POST
+2026/07/04 20:55:00 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:55:00 main.go:685: [Adream] Body params: map[VPSOP: act:installos ip:192.168.23.12 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.23.12$255.255.255.0$192.168.23.1$223.5.5.5$223.6.6.6$NULL$nat# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.23.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win2016.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ezccce.vhdx vpsname:ezccce]
+2026/07/04 20:55:00 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:55:00 main.go:708: [Adream] act=installos id= cpdomain=
+2026/07/04 20:55:00 main.go:386: [installOS] start: name=ezccce template=d:\mupan\win2016.vhdx vhd=d:\vhd\ezccce.vhdx ip=192.168.23.12
+2026/07/04 20:55:00 main.go:404: [installOS] template resolved: d:\mupan\win2016.vhdx
+2026/07/04 20:55:00 main.go:407: [installOS] stopping VM...
+2026/07/04 20:55:03 main.go:410: [installOS] VM stopped
+2026/07/04 20:55:03 main.go:429: [installOS] replacing system disk...
+2026/07/04 20:55:05 main.go:431: [installOS] replace disk failed: exit status 1
+2026/07/04 20:55:22 main.go:682: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 20:55:22 main.go:683: [Adream] Method: POST
+2026/07/04 20:55:22 main.go:684: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 20:55:22 main.go:685: [Adream] Body params: map[VPSOP: act:delvps backupdir:d:\vhdbackup\ vhdpath:d:\vhd\ezccce.vhdx vpsname:ezccce]
+2026/07/04 20:55:22 main.go:686: [Adream] Query: VPSOP
+2026/07/04 20:55:22 main.go:708: [Adream] act=delvps id= cpdomain=
+2026/07/04 21:05:14 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/04 21:05:14 main.go:1256: fk150 starting on :82
+2026/07/04 21:05:14 main.go:1257:   VHD Path:      D:\vhd
+2026/07/04 21:05:14 main.go:1258:   Template Path: D:\mupan
+2026/07/04 21:05:14 main.go:1259:   Default Net:   nat
+2026/07/04 21:05:49 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 21:05:49 main.go:686: [Adream] Method: POST
+2026/07/04 21:05:49 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 21:05:49 main.go:688: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxram:4096 maxspace:30 switchname:nat switchname2: vhdpath:d:\vhd\ceshiezz.vhdx vpsname:ceshiezz]
+2026/07/04 21:05:49 main.go:689: [Adream] Query: VPSOP
+2026/07/04 21:05:49 main.go:711: [Adream] act=makevps id= cpdomain=
+2026/07/04 21:05:59 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 21:05:59 main.go:686: [Adream] Method: POST
+2026/07/04 21:05:59 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 21:05:59 main.go:688: [Adream] Body params: map[VPSOP: act:makevps cpunum:2 maxram:2048 maxspace:30 switchname:nat switchname2: vhdpath:d:\vhd\testvps1.vhdx vpsname:testvps1]
+2026/07/04 21:05:59 main.go:689: [Adream] Query: VPSOP
+2026/07/04 21:05:59 main.go:711: [Adream] act=makevps id= cpdomain=
+2026/07/04 21:07:11 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 21:07:11 main.go:686: [Adream] Method: POST
+2026/07/04 21:07:11 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 21:07:11 main.go:688: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxram:4096 maxspace:30 switchname:nat switchname2: vhdpath:d:\vhd\ceshiezz.vhdx vpsname:ceshiezz2]
+2026/07/04 21:07:11 main.go:689: [Adream] Query: VPSOP
+2026/07/04 21:07:11 main.go:711: [Adream] act=makevps id= cpdomain=
+2026/07/04 21:07:12 main.go:804: [makevps] error: d:\vhd\ceshiezz-2.vhdx 文件已存在
+2026/07/04 21:12:45 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 21:12:45 main.go:686: [Adream] Method: POST
+2026/07/04 21:12:45 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 21:12:45 main.go:688: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshiezz.vhdx vlanid:0 vpsname:ceshiezz]
+2026/07/04 21:12:45 main.go:689: [Adream] Query: VPSOP
+2026/07/04 21:12:45 main.go:711: [Adream] act=makevps id= cpdomain=
+2026/07/04 21:13:35 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/04 21:13:35 main.go:686: [Adream] Method: POST
+2026/07/04 21:13:35 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/04 21:13:35 main.go:688: [Adream] Body params: map[VPSOP: act:installos ip:192.168.23.11 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.23.11$255.255.255.0$192.168.23.1$223.5.5.5$223.6.6.6$NULL$nat# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.23.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win10.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshiezz.vhdx vpsname:ceshiezz]
+2026/07/04 21:13:35 main.go:689: [Adream] Query: VPSOP
+2026/07/04 21:13:35 main.go:711: [Adream] act=installos id= cpdomain=
+2026/07/04 21:13:35 main.go:389: [installOS] start: name=ceshiezz template=d:\mupan\win10.vhdx vhd=d:\vhd\ceshiezz.vhdx ip=192.168.23.11
+2026/07/04 21:13:35 main.go:407: [installOS] template resolved: d:\mupan\win10.vhdx
+2026/07/04 21:13:35 main.go:410: [installOS] stopping VM...
+2026/07/04 21:13:38 main.go:413: [installOS] VM stopped
+2026/07/04 21:13:38 main.go:432: [installOS] replacing system disk...
+2026/07/04 21:13:40 main.go:437: [installOS] disk replaced, granting permissions...
+2026/07/04 21:13:41 main.go:442: [installOS] building ip.iso...
+2026/07/04 21:13:41 main.go:479: [installOS] ip.iso built (Python): D:\vhd\ipiso\ceshiezz.iso
+2026/07/04 21:13:41 main.go:484: [installOS] mounting iso to VM...
+2026/07/04 21:13:42 main.go:489: [installOS] iso mounted successfully
+2026/07/04 21:13:42 main.go:497: [installOS] starting VM...
+2026/07/04 21:13:47 main.go:509: [installOS] completed successfully
+2026/07/05 07:58:49 main.go:685: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/05 07:58:49 main.go:686: [Adream] Method: POST
+2026/07/05 07:58:49 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/05 07:58:49 main.go:688: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/05 07:58:49 main.go:689: [Adream] Query: ShowAllDrive
+2026/07/05 07:58:49 main.go:711: [Adream] act=iwebmsg id= cpdomain=
+2026/07/05 07:58:50 main.go:685: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/05 07:58:50 main.go:686: [Adream] Method: POST
+2026/07/05 07:58:50 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/05 07:58:50 main.go:688: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/05 07:58:50 main.go:689: [Adream] Query: ShowAllDrive
+2026/07/05 07:58:50 main.go:711: [Adream] act=ram id= cpdomain=
+2026/07/05 15:08:40 main.go:685: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/05 15:08:40 main.go:686: [Adream] Method: POST
+2026/07/05 15:08:40 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/05 15:08:40 main.go:688: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/05 15:08:40 main.go:689: [Adream] Query: ShowAllDrive
+2026/07/05 15:08:40 main.go:711: [Adream] act=iwebmsg id= cpdomain=
+2026/07/05 15:08:41 main.go:685: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/05 15:08:41 main.go:686: [Adream] Method: POST
+2026/07/05 15:08:41 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/05 15:08:41 main.go:688: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/05 15:08:41 main.go:689: [Adream] Query: ShowAllDrive
+2026/07/05 15:08:41 main.go:711: [Adream] act=ram id= cpdomain=
+2026/07/05 17:59:29 main.go:685: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/05 17:59:29 main.go:686: [Adream] Method: POST
+2026/07/05 17:59:29 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/05 17:59:29 main.go:688: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/05 17:59:29 main.go:689: [Adream] Query: ShowAllDrive
+2026/07/05 17:59:29 main.go:711: [Adream] act=iwebmsg id= cpdomain=
+2026/07/05 17:59:30 main.go:685: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/05 17:59:30 main.go:686: [Adream] Method: POST
+2026/07/05 17:59:30 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/05 17:59:30 main.go:688: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/05 17:59:30 main.go:689: [Adream] Query: ShowAllDrive
+2026/07/05 17:59:30 main.go:711: [Adream] act=ram id= cpdomain=
+2026/07/06 07:59:06 main.go:685: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 07:59:06 main.go:686: [Adream] Method: POST
+2026/07/06 07:59:06 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 07:59:06 main.go:688: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/06 07:59:06 main.go:689: [Adream] Query: ShowAllDrive
+2026/07/06 07:59:06 main.go:711: [Adream] act=iwebmsg id= cpdomain=
+2026/07/06 07:59:07 main.go:685: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 07:59:07 main.go:686: [Adream] Method: POST
+2026/07/06 07:59:07 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 07:59:07 main.go:688: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/06 07:59:07 main.go:689: [Adream] Query: ShowAllDrive
+2026/07/06 07:59:07 main.go:711: [Adream] act=ram id= cpdomain=
+2026/07/06 09:46:20 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 09:46:20 main.go:686: [Adream] Method: POST
+2026/07/06 09:46:20 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 09:46:20 main.go:688: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:1612]
+2026/07/06 09:46:20 main.go:689: [Adream] Query: VPSOP
+2026/07/06 09:46:20 main.go:711: [Adream] act=list id=1612 cpdomain=www.bovps.com
+2026/07/06 09:46:56 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 09:46:56 main.go:686: [Adream] Method: POST
+2026/07/06 09:46:56 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 09:46:56 main.go:688: [Adream] Body params: map[VPSOP: act:delvps backupdir:d:\vhdbackup\ vhdpath:d:\vhd\ceshiezz.vhdx vpsname:ceshiezz]
+2026/07/06 09:46:56 main.go:689: [Adream] Query: VPSOP
+2026/07/06 09:46:56 main.go:711: [Adream] act=delvps id= cpdomain=
+2026/07/06 09:48:17 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 09:48:17 main.go:686: [Adream] Method: POST
+2026/07/06 09:48:17 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 09:48:17 main.go:688: [Adream] Body params: map[VPSOP: act:action action:turnoff vpsname:vrc]
+2026/07/06 09:48:17 main.go:689: [Adream] Query: VPSOP
+2026/07/06 09:48:17 main.go:711: [Adream] act=turnoff id= cpdomain=
+2026/07/06 10:03:49 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 10:03:49 main.go:686: [Adream] Method: POST
+2026/07/06 10:03:49 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 10:03:49 main.go:688: [Adream] Body params: map[VPSOP: act:delvps backupdir:d:\vhdbackup\ vhdpath:d:\vhd\vrc.vhdx vpsname:vrc]
+2026/07/06 10:03:49 main.go:689: [Adream] Query: VPSOP
+2026/07/06 10:03:49 main.go:711: [Adream] act=delvps id= cpdomain=
+2026/07/06 10:21:36 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 10:21:36 main.go:686: [Adream] Method: POST
+2026/07/06 10:21:36 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 10:21:36 main.go:688: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:4096 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\t7test.vhdx vlanid:0 vpsname:t7test]
+2026/07/06 10:21:36 main.go:689: [Adream] Query: VPSOP
+2026/07/06 10:21:36 main.go:711: [Adream] act=makevps id= cpdomain=
+2026/07/06 10:21:56 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 10:21:56 main.go:686: [Adream] Method: POST
+2026/07/06 10:21:56 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 10:21:56 main.go:688: [Adream] Body params: map[VPSOP: act:delvps backupdir:d:\vhdbackup\ vhdpath:d:\vhd\t7test.vhdx vpsname:t7test]
+2026/07/06 10:21:56 main.go:689: [Adream] Query: VPSOP
+2026/07/06 10:21:56 main.go:711: [Adream] act=delvps id= cpdomain=
+2026/07/06 10:30:19 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 10:30:19 main.go:686: [Adream] Method: POST
+2026/07/06 10:30:19 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 10:30:19 main.go:688: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:2048 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshit7.vhdx vlanid:0 vpsname:ceshit7]
+2026/07/06 10:30:19 main.go:689: [Adream] Query: VPSOP
+2026/07/06 10:30:19 main.go:711: [Adream] act=makevps id= cpdomain=
+2026/07/06 10:35:08 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 10:35:08 main.go:686: [Adream] Method: POST
+2026/07/06 10:35:08 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 10:35:08 main.go:688: [Adream] Body params: map[VPSOP: act:delvps backupdir:d:\vhdbackup\ vhdpath:d:\vhd\ceshit7.vhdx vpsname:ceshit7]
+2026/07/06 10:35:08 main.go:689: [Adream] Query: VPSOP
+2026/07/06 10:35:08 main.go:711: [Adream] act=delvps id= cpdomain=
+2026/07/06 10:35:50 main.go:685: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 10:35:50 main.go:686: [Adream] Method: POST
+2026/07/06 10:35:50 main.go:687: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 10:35:50 main.go:688: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:1612]
+2026/07/06 10:35:50 main.go:689: [Adream] Query: VPSOP
+2026/07/06 10:35:50 main.go:711: [Adream] act=list id=1612 cpdomain=www.bovps.com

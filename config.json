@@ -1,0 +1,8 @@
+{
+  "port": 82,
+  "vhd_path": "D:\\vhd",
+  "template_path": "D:\\mupan",
+  "default_memory_gb": 4,
+  "default_cpu": 2,
+  "default_network": "nat"
+}

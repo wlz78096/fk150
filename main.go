@@ -193,10 +193,43 @@ func runPSJSON(script string) (map[string]interface{}, error) {
 // VM 操作
 // ============================================================
 
+// listVMsBasic 快速获取 VM 名称和状态（不查询 IP/内存/CPU）。
+// 用于主控自检（act=list+cpdomain）和 /diag，避免 Get-VMNetworkAdapter 在大量 VM 时超时。
+func listVMsBasic() ([]map[string]interface{}, error) {
+	ps := `Get-VM -ErrorAction SilentlyContinue | Select-Object Name,State | ConvertTo-Json -Compress`
+	output, err := runPS(ps, 15)
+	if err != nil {
+		output = strings.TrimSpace(output)
+		if output != "" {
+			return nil, fmt.Errorf("%v: %s", err, output)
+		}
+		return nil, err
+	}
+	output = strings.TrimSpace(output)
+	if output == "" || output == "null" {
+		return []map[string]interface{}{}, nil
+	}
+
+	var vms []map[string]interface{}
+	if err := json.Unmarshal([]byte(output), &vms); err != nil {
+		var single map[string]interface{}
+		if err2 := json.Unmarshal([]byte(output), &single); err2 == nil {
+			vms = []map[string]interface{}{single}
+		} else {
+			return nil, fmt.Errorf("parse error: %v, raw: %s", err, output)
+		}
+	}
+	return vms, nil
+}
+
 func listVMs() ([]map[string]interface{}, error) {
 	ps := `Get-VM -ErrorAction SilentlyContinue | Select-Object Name,State,@{N='MemoryGB';E={[math]::Round($_.MemoryAssigned/1GB,1)}},@{N='CPUCount';E={$_.ProcessorCount}},@{N='IPs';E={($_ | Get-VMNetworkAdapter -ErrorAction SilentlyContinue).IPAddresses -join ','}} | ConvertTo-Json -Compress`
-	output, err := runPS(ps, 30)
+	output, err := runPS(ps, 120)
 	if err != nil {
+		output = strings.TrimSpace(output)
+		if output != "" {
+			return nil, fmt.Errorf("%v: %s", err, output)
+		}
 		return nil, err
 	}
 	output = strings.TrimSpace(output)
@@ -211,10 +244,42 @@ func listVMs() ([]map[string]interface{}, error) {
 		if err2 := json.Unmarshal([]byte(output), &single); err2 == nil {
 			vms = []map[string]interface{}{single}
 		} else {
-			return nil, fmt.Errorf("parse error: %v", err)
+			return nil, fmt.Errorf("parse error: %v, raw: %s", err, output)
 		}
 	}
 	return vms, nil
+}
+
+// vmStateText 将 Hyper-V VMState 转为中文状态文本。
+// Hyper-V 的 State 字段在不同 Windows 版本中可能序列化为数字或字符串，
+// 这里同时处理两种情况。
+func vmStateText(state string) string {
+	switch strings.TrimSpace(strings.ToLower(state)) {
+	case "2", "running":
+		return "正常运行中"
+	case "3", "off", "stopped":
+		return "已停止"
+	case "4", "saving":
+		return "正在保存"
+	case "5", "saved":
+		return "已保存"
+	case "6", "stopping":
+		return "正在关闭"
+	case "32776", "paused":
+		return "已暂停"
+	case "32777", "starting":
+		return "正在启动"
+	case "32778", "reset":
+		return "正在重置"
+	case "32779", "saving_state":
+		return "正在保存状态"
+	case "32780", "saved_state":
+		return "已保存状态"
+	case "32781", "suspending":
+		return "正在挂起"
+	default:
+		return "未知(" + state + ")"
+	}
 }
 
 func getVMInfo(name string) (map[string]interface{}, error) {
@@ -359,6 +424,87 @@ func deleteVM(name string) error {
 	return err
 }
 
+// deleteVMFull 删除 VM 及其磁盘文件，主控 act=delvps 调用。
+// vhdPath 为主盘路径；第二块数据盘路径按 makeVPS 同一规则派生（xxx.vhdx -> xxx-2.vhdx）。
+// 若 vhdPath 为空，则按 cfg.VHDPath/<name>.vhdx 推断，并尝试从 VM 自身的磁盘列表获取。
+func deleteVMFull(name, vhdPath string) error {
+	log.Printf("[delvps] start name=%s vhdpath=%s", name, vhdPath)
+
+	// 1. 若 VM 在运行，先强制关机
+	// 2. 收集 VM 上挂载的磁盘路径（兜底用，以防 vhdPath 为空或与实际不符）
+	// 3. Remove-VM（不删除磁盘，磁盘由后续步骤删除）
+	getDiskPaths := fmt.Sprintf(`$vm = Get-VM -Name '%s' -ErrorAction SilentlyContinue; if($vm){ if($vm.State -eq 'Running'){ Stop-VM -Name '%s' -TurnOff -Force }; ($vm | Get-VMHardDiskDrive | ForEach-Object { $_.Path }) -join '|' }`, name, name)
+	out, _ := runPS(getDiskPaths, 30)
+	out = strings.TrimSpace(out)
+	log.Printf("[delvps] VM disk paths from VM: %q", out)
+
+	// 删除 VM 本身（不依赖磁盘是否拿到）
+	rmVM := fmt.Sprintf(`$vm = Get-VM -Name '%s' -ErrorAction SilentlyContinue; if($vm){ Remove-VM -Name '%s' -Force }; Write-Output 'done'`, name, name)
+	if _, err := runPS(rmVM, 30); err != nil {
+		log.Printf("[delvps] Remove-VM error: %v (continue to delete files)", err)
+	} else {
+		log.Printf("[delvps] VM removed")
+	}
+
+	// 4. 收集要删除的磁盘文件清单
+	var toDelete []string
+	if vhdPath != "" {
+		toDelete = append(toDelete, vhdPath)
+		// 派生第二块数据盘路径（与 makeVPS 规则一致）
+		dataVhd := vhdPath
+		sl := strings.ToLower(dataVhd)
+		switch {
+		case strings.HasSuffix(sl, ".vhdx"):
+			dataVhd = dataVhd[:len(dataVhd)-5] + "-2.vhdx"
+		case strings.HasSuffix(sl, ".vhd"):
+			dataVhd = dataVhd[:len(dataVhd)-4] + "-2.vhd"
+		default:
+			dataVhd = dataVhd + "-2.vhdx"
+		}
+		toDelete = append(toDelete, dataVhd)
+	} else {
+		// vhdPath 未提供，按配置目录推断
+		toDelete = append(toDelete, filepath.Join(cfg.VHDPath, name+".vhdx"))
+		toDelete = append(toDelete, filepath.Join(cfg.VHDPath, name+"-2.vhdx"))
+	}
+
+	// 把 VM 自身上报的磁盘也加入清单（去重）
+	if out != "" {
+		for _, p := range strings.Split(out, "|") {
+			p = strings.TrimSpace(p)
+			if p == "" {
+				continue
+			}
+			already := false
+			for _, e := range toDelete {
+				if strings.EqualFold(e, p) {
+					already = true
+					break
+				}
+			}
+			if !already {
+				toDelete = append(toDelete, p)
+			}
+		}
+	}
+
+	// 5. 逐个删除磁盘文件
+	for _, f := range toDelete {
+		if _, err := os.Stat(f); err == nil {
+			if err := os.Remove(f); err != nil {
+				log.Printf("[delvps] delete file failed %s: %v", f, err)
+			} else {
+				log.Printf("[delvps] deleted file: %s", f)
+			}
+		} else {
+			log.Printf("[delvps] file not found, skip: %s", f)
+		}
+	}
+
+	log.Printf("[delvps] done name=%s", name)
+	return nil
+}
+
 func startVM(name string) (map[string]interface{}, error) {
 	ps := fmt.Sprintf(`Start-VM -Name '%s' -ErrorAction Stop; Start-Sleep -Seconds 3; $ips = (Get-VMNetworkAdapter -VM (Get-VM '%s')).IPAddresses -join ','; @{success=$true; vm_name='%s'; state='Running'; ips=$ips} | ConvertTo-Json -Compress`, name, name, name)
 	return runPSJSON(ps)
@@ -385,7 +531,7 @@ func restartVM(name string) (map[string]interface{}, error) {
 	return startVM(name)
 }
 
-func installOS(name, templatePath, vhdPath, ip, mask, gateway, dns1, dns2, password string, maxSpace int, extraAry string) (map[string]interface{}, error) {
+func installOS(name, templatePath, vhdPath, ip, mask, gateway, dns1, dns2, password string, maxSpace int, extraAry, adslinfo string) (map[string]interface{}, error) {
 	log.Printf("[installOS] start: name=%s template=%s vhd=%s ip=%s", name, templatePath, vhdPath, ip)
 	
 	if vhdPath == "" {
@@ -469,7 +615,7 @@ print('ISO built successfully')
 		if _, err := runPS(fmt.Sprintf("python -c \"%s\"", strings.ReplaceAll(pyScript, "\"", "\\\"")), 30); err != nil {
 			log.Printf("[installOS] build ip.iso via Python failed: %v, trying Go implementation", err)
 			// Fallback to Go implementation
-			err = buildIpISO(isoPath, name, ip, mask, gateway, dns1, dns2, password, templatePath, vhdPath, maxSpace, extraAry)
+			err = buildIpISO(isoPath, name, ip, mask, gateway, dns1, dns2, password, templatePath, vhdPath, maxSpace, extraAry, adslinfo)
 			if err != nil {
 				log.Printf("[installOS] build ip.iso failed: %v", err)
 			} else {
@@ -717,11 +863,8 @@ func handleAdream(w http.ResponseWriter, r *http.Request) {
 		})
 
 	case "list":
-		vms, err := listVMs()
-		if err != nil {
-			adreamError(w, nodeID, err.Error())
-			return
-		}
+		// 主控自检只需要 Name+State，用轻量版避免 Get-VMNetworkAdapter 超时
+		vms, listErr := listVMsBasic()
 
 		// 主控自检：带 cpdomain 参数时返回 HTML 格式 VM 列表
 		// 主控端 vpstest.asp 是 GB2312 编码，用 InStr 匹配中文标记
@@ -732,18 +875,33 @@ func handleAdream(w http.ResponseWriter, r *http.Request) {
 			b.WriteString("欢迎使用创梦云计算管理系统，当前受控端版本为 2.3.94 下面进行自检...")
 			b.WriteString("<br>")
 			b.WriteString("创梦云计算管理系统 VPS列表<br>")
-			for _, vm := range vms {
-				name := fmt.Sprintf("%v", vm["Name"])
-				state := fmt.Sprintf("%v", vm["State"])
-				stateText := "已停止"
-				if state == "2" || strings.Contains(strings.ToLower(state), "running") {
-					stateText = "正常运行中"
+
+			if listErr != nil {
+				log.Printf("[Adream] listVMs error (cpdomain=%s): %v", cpDomain, listErr)
+				// 即使获取 VM 列表失败，也返回 HTML 格式（包含三个标记），
+				// 否则主控 vpstest.asp 的 InStr 匹配全部失败，无法显示错误信息。
+				b.WriteString(fmt.Sprintf("名称: 获取VM列表失败(%s) 状态: 错误<br>", listErr.Error()))
+				b.WriteString("已开通共0个 VPS,自检成功。日志统计计划任务命令成功执行。<br>")
+			} else {
+				for _, vm := range vms {
+					name := fmt.Sprintf("%v", vm["Name"])
+					state := fmt.Sprintf("%v", vm["State"])
+					stateText := vmStateText(state)
+					b.WriteString(fmt.Sprintf("名称: %s 状态: %s<br>", name, stateText))
 				}
-				b.WriteString(fmt.Sprintf("名称: %s 状态: %s<br>", name, stateText))
+				b.WriteString(fmt.Sprintf("已开通共%d个 VPS,自检成功。日志统计计划任务命令成功执行。<br>", len(vms)))
 			}
-			b.WriteString(fmt.Sprintf("已开通共%d个 VPS,自检成功。日志统计计划任务命令成功执行。<br>", len(vms)))
+
+			gbBytes := []byte(utf8ToGB(b.String()))
 			w.Header().Set("Content-Type", "text/html; charset=gb2312")
-			w.Write([]byte(utf8ToGB(b.String())))
+			w.Header().Set("Content-Length", strconv.Itoa(len(gbBytes)))
+			w.Write(gbBytes)
+			return
+		}
+
+		// listVMs 失败且无 cpdomain 时，返回 JSON 错误
+		if listErr != nil {
+			adreamError(w, nodeID, listErr.Error())
 			return
 		}
 
@@ -811,7 +969,7 @@ func handleAdream(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=gb2312")
 		w.Write([]byte(utf8ToGB(result)))
 
-	case "delete", "delete_vm", "del", "remove":
+	case "delete", "delete_vm", "del", "delvps", "remove":
 		vmName := getParam(r, body, "vpsname")
 		if vmName == "" {
 			vmName = getParam(r, body, "vmname")
@@ -823,7 +981,11 @@ func handleAdream(w http.ResponseWriter, r *http.Request) {
 			adreamError(w, nodeID, "vmname is required")
 			return
 		}
-		if err := deleteVM(vmName); err != nil {
+		// 主控 handvps2.asp 删除流程：act=delvps&vpsname=xx&vhdpath=xx&backupdir=xx
+		// 受控端职责：停止 VM、删除 VM、删除主盘和第二块数据盘
+		// vhdpath2 由 vhdpath 派生（与 makeVPS 规则一致）：xxx.vhdx -> xxx-2.vhdx
+		vhdPath := getParam(r, body, "vhdpath")
+		if err := deleteVMFull(vmName, vhdPath); err != nil {
 			adreamError(w, nodeID, err.Error())
 			return
 		}
@@ -908,13 +1070,14 @@ func handleAdream(w http.ResponseWriter, r *http.Request) {
 		password := getParam(r, body, "password")
 		maxSpace, _ := strconv.Atoi(getParam(r, body, "maxspace"))
 		extraAry := getParam(r, body, "iparycon")
+		adslinfo := getParam(r, body, "adslinfo")
 
 		if vmName == "" {
 			adreamError(w, nodeID, "vpsname is required")
 			return
 		}
 
-		result, err := installOS(vmName, tplPath, vhdPath, ip, mask, gw, dns1, dns2, password, maxSpace, extraAry)
+		result, err := installOS(vmName, tplPath, vhdPath, ip, mask, gw, dns1, dns2, password, maxSpace, extraAry, adslinfo)
 		if err != nil {
 			adreamError(w, nodeID, err.Error())
 			return
@@ -938,6 +1101,7 @@ func handleAdream(w http.ResponseWriter, r *http.Request) {
 		password := getParam(r, body, "password")
 		maxSpace, _ := strconv.Atoi(getParam(r, body, "maxspace"))
 		extraAry := getParam(r, body, "iparycon")
+		adslinfo := getParam(r, body, "adslinfo")
 		tplPath := getParam(r, body, "oridir")
 		vhdPath := getParam(r, body, "todir")
 		if vhdPath == "" {
@@ -981,7 +1145,7 @@ print('ISO built successfully')
 		if _, err := runPS(fmt.Sprintf("python -c \"%s\"", strings.ReplaceAll(pyScript, "\"", "\\\"")), 30); err != nil {
 			log.Printf("[setippass] build ip.iso via Python failed: %v", err)
 			// Fallback to Go implementation
-			err = buildIpISO(isoPath, vmName, ip, mask, gw, dns1, dns2, password, tplPath, vhdPath, maxSpace, extraAry)
+			err = buildIpISO(isoPath, vmName, ip, mask, gw, dns1, dns2, password, tplPath, vhdPath, maxSpace, extraAry, adslinfo)
 			if err != nil {
 				adreamError(w, nodeID, "build ip.iso failed: "+err.Error())
 				return
@@ -1113,13 +1277,17 @@ func handleAPI(w http.ResponseWriter, r *http.Request) {
 		}
 		successResponse(w, result)
 
-	case "delete", "del", "remove":
+	case "delete", "del", "remove", "delvps":
 		name := getParam(r, body, "name")
+		if name == "" {
+			name = getParam(r, body, "vpsname")
+		}
 		if name == "" {
 			errorResponse(w, "name is required", 400)
 			return
 		}
-		if err := deleteVM(name); err != nil {
+		vhdPath := getParam(r, body, "vhdpath")
+		if err := deleteVMFull(name, vhdPath); err != nil {
 			errorResponse(w, err.Error(), 500)
 			return
 		}
@@ -1177,12 +1345,13 @@ func handleAPI(w http.ResponseWriter, r *http.Request) {
 		password := getParam(r, body, "password")
 		maxSpace, _ := strconv.Atoi(getParam(r, body, "maxspace"))
 		extraAry := getParam(r, body, "extra_ary")
+		adslinfo := getParam(r, body, "adslinfo")
 
 		if name == "" {
 			errorResponse(w, "name is required", 400)
 			return
 		}
-		result, err := installOS(name, tmpl, vhdPath, ip, mask, gw, dns1, dns2, password, maxSpace, extraAry)
+		result, err := installOS(name, tmpl, vhdPath, ip, mask, gw, dns1, dns2, password, maxSpace, extraAry, adslinfo)
 		if err != nil {
 			errorResponse(w, err.Error(), 500)
 			return
@@ -1215,6 +1384,271 @@ func handleAPI(w http.ResponseWriter, r *http.Request) {
 }
 
 // ============================================================
+// /diag 自诊断端点
+// ============================================================
+
+// handleDiag 在受控端本地执行自检流程，模拟主控 vpstest.asp 的解析逻辑，
+// 输出 UTF-8 HTML 诊断报告。浏览器访问 http://host:port/diag 即可查看。
+func handleDiag(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+
+	type checkResult struct {
+		Name   string
+		Pass   bool
+		Detail string
+	}
+	var checks []checkResult
+
+	// ① PowerShell 连通性
+	psTestOut, psTestErr := runPS("Write-Output 'fk150_diag_ok'", 10)
+	if psTestErr != nil {
+		checks = append(checks, checkResult{"PowerShell 连通性", false,
+			fmt.Sprintf("执行失败: %v", psTestErr)})
+	} else if !strings.Contains(psTestOut, "fk150_diag_ok") {
+		checks = append(checks, checkResult{"PowerShell 连通性", false,
+			fmt.Sprintf("输出不符合预期: %q", psTestOut)})
+	} else {
+		checks = append(checks, checkResult{"PowerShell 连通性", true, "PowerShell 正常响应"})
+	}
+
+	// ② listVMsBasic() 结果（自检用轻量版，避免超时）
+	vms, listErr := listVMsBasic()
+	if listErr != nil {
+		checks = append(checks, checkResult{"listVMs()", false,
+			fmt.Sprintf("获取 VM 列表失败: %v", listErr)})
+	} else {
+		checks = append(checks, checkResult{"listVMs()", true,
+			fmt.Sprintf("成功获取 %d 个 VM", len(vms))})
+	}
+
+	// ③ 生成 HTML 响应（模拟 act=list + cpdomain 的处理）
+	var b strings.Builder
+	b.WriteString("欢迎使用创梦云计算管理系统，当前受控端版本为 2.3.94 下面进行自检...")
+	b.WriteString("<br>")
+	b.WriteString("创梦云计算管理系统 VPS列表<br>")
+	if listErr != nil {
+		b.WriteString(fmt.Sprintf("名称: 获取VM列表失败(%s) 状态: 错误<br>", listErr.Error()))
+		b.WriteString("已开通共0个 VPS,自检成功。日志统计计划任务命令成功执行。<br>")
+	} else {
+		for _, vm := range vms {
+			name := fmt.Sprintf("%v", vm["Name"])
+			state := fmt.Sprintf("%v", vm["State"])
+			stateText := vmStateText(state)
+			b.WriteString(fmt.Sprintf("名称: %s 状态: %s<br>", name, stateText))
+		}
+		b.WriteString(fmt.Sprintf("已开通共%d个 VPS,自检成功。日志统计计划任务命令成功执行。<br>", len(vms)))
+	}
+	htmlRaw := b.String()
+
+	checks = append(checks, checkResult{"生成 HTML 响应", true,
+		fmt.Sprintf("已生成 %d 字节 HTML", len(htmlRaw))})
+
+	// ④ GB2312 编码测试
+	gbBytes := []byte(utf8ToGB(htmlRaw))
+	if len(gbBytes) == 0 && len(htmlRaw) > 0 {
+		checks = append(checks, checkResult{"GB2312 编码", false, "编码后为空（可能编码失败）"})
+	} else {
+		checks = append(checks, checkResult{"GB2312 编码", true,
+			fmt.Sprintf("UTF-8 %d 字节 → GB2312 %d 字节", len(htmlRaw), len(gbBytes))})
+	}
+
+	// ⑤ 三标记检测（模拟 vpstest.asp 的 InStr 检查）
+	// 注意：标记检测在 UTF-8 HTML 原文上做，因为 GB2312 字节无法直接用 strings.Contains
+	markers := []struct {
+		name  string
+		mark  string
+		found bool
+	}{}
+
+	m1 := strings.Contains(htmlRaw, "创梦")
+	m2 := strings.Contains(htmlRaw, "VPS列表<br>")
+	m3 := strings.Contains(htmlRaw, "已开通共")
+	markers = append(markers, struct {
+		name  string
+		mark  string
+		found bool
+	}{"标记: 创梦", "创梦", m1})
+	markers = append(markers, struct {
+		name  string
+		mark  string
+		found bool
+	}{"标记: VPS列表<br>", "VPS列表<br>", m2})
+	markers = append(markers, struct {
+		name  string
+		mark  string
+		found bool
+	}{"标记: 已开通共", "已开通共", m3})
+
+	allMarkers := m1 && m2 && m3
+	detail := ""
+	for _, m := range markers {
+		status := "✓"
+		if !m.found {
+			status = "✗"
+		}
+		detail += fmt.Sprintf("%s %s ", status, m.name)
+	}
+	checks = append(checks, checkResult{"三标记检测", allMarkers, detail})
+
+	// ⑥ 模拟主控解析（vpstest.asp 的 Split 逻辑）
+	var parsedVMs []struct {
+		Name   string
+		Status string
+	}
+	parseOK := false
+	if m1 && m2 && m3 {
+		aryA := strings.SplitN(htmlRaw, "VPS列表<br>", 2)
+		if len(aryA) >= 2 {
+			aryB := strings.SplitN(aryA[1], "已开通共", 2)
+			if len(aryB) >= 1 {
+				aryC := strings.Split(aryB[0], "<br>")
+				for _, line := range aryC {
+					if len(line) <= 5 {
+						continue
+					}
+					parts := strings.SplitN(line, " 状态", 2)
+					if len(parts) >= 2 {
+						vname := strings.TrimSpace(strings.Replace(parts[0], "名称: ", "", 1))
+						vstatus := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(parts[1]), ": "))
+						if vname != "" {
+							parsedVMs = append(parsedVMs, struct {
+								Name   string
+								Status string
+							}{vname, vstatus})
+						}
+					}
+				}
+				parseOK = true
+			}
+		}
+	}
+
+	if parseOK {
+		checks = append(checks, checkResult{"模拟主控解析", true,
+			fmt.Sprintf("成功解析出 %d 个 VM", len(parsedVMs))})
+	} else {
+		checks = append(checks, checkResult{"模拟主控解析", false,
+			"解析失败，标记不匹配或格式不正确"})
+	}
+
+	// 输出 HTML 诊断报告
+	fmt.Fprintln(w, `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>fk150 受控端自诊断</title>
+<style>
+body{font-family:'Microsoft YaHei',sans-serif;margin:20px;background:#f5f5f5}
+h1{color:#333;border-bottom:2px solid #0078d4;padding-bottom:10px}
+h2{color:#555;margin-top:30px}
+.pass{color:#2e7d32;font-weight:bold}
+.fail{color:#c62828;font-weight:bold}
+table{border-collapse:collapse;width:100%;margin:15px 0;background:#fff}
+th,td{border:1px solid #ddd;padding:10px 14px;text-align:left}
+th{background:#0078d4;color:#fff}
+tr:nth-child(even){background:#f9f9f9}
+pre{background:#263238;color:#aed581;padding:15px;border-radius:4px;overflow-x:auto;font-size:13px}
+.vm-list{margin:10px 0}
+.vm-item{padding:4px 10px;margin:2px 0;background:#e3f2fd;border-left:3px solid #0078d4}
+.section{background:#fff;padding:15px;margin:15px 0;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+</style></head><body>`)
+
+	fmt.Fprintln(w, "<h1>🔍 fk150 受控端自诊断报告</h1>")
+	fmt.Fprintf(w, "<p>时间: %s | 端口: %d | VHD路径: %s</p>\n",
+		time.Now().Format("2006-01-02 15:04:05"), cfg.Port, cfg.VHDPath)
+
+	// 检查项汇总表
+	fmt.Fprintln(w, `<div class="section"><h2>检查项汇总</h2><table><tr><th>#</th><th>检查项</th><th>状态</th><th>详情</th></tr>`)
+	for i, c := range checks {
+		status := `<span class="pass">✓ 通过</span>`
+		if !c.Pass {
+			status = `<span class="fail">✗ 失败</span>`
+		}
+		fmt.Fprintf(w, "<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>\n",
+			i+1, c.Name, status, c.Detail)
+	}
+	fmt.Fprintln(w, "</table></div>")
+
+	// ② 原始 VM 列表
+	fmt.Fprintln(w, `<div class="section"><h2>② 原始 VM 列表 (PowerShell JSON)</h2>`)
+	if listErr != nil {
+		fmt.Fprintf(w, "<p class='fail'>错误: %s</p>\n", listErr.Error())
+	} else if len(vms) == 0 {
+		fmt.Fprintln(w, "<p>当前 Hyper-V 中没有找到任何虚拟机。</p>")
+	} else {
+		fmt.Fprintf(w, "<pre>")
+		for _, vm := range vms {
+			name := fmt.Sprintf("%v", vm["Name"])
+			state := fmt.Sprintf("%v", vm["State"])
+			stateText := vmStateText(state)
+			fmt.Fprintf(w, "名称: %s | 原始State: %s | 中文状态: %s\n", name, state, stateText)
+		}
+		fmt.Fprintf(w, "</pre>")
+	}
+	fmt.Fprintln(w, "</div>")
+
+	// ③ 生成的 HTML 原文
+	fmt.Fprintln(w, `<div class="section"><h2>③ 生成的 HTML 响应原文 (UTF-8)</h2>`)
+	fmt.Fprintf(w, "<pre>%s</pre>\n", htmlRaw)
+	fmt.Fprintln(w, "</div>")
+
+	// ④ GB2312 编码结果
+	fmt.Fprintln(w, `<div class="section"><h2>④ GB2312 编码结果</h2>`)
+	fmt.Fprintf(w, "<p>UTF-8 长度: %d 字节 | GB2312 长度: %d 字节 | Content-Length: %d</p>\n",
+		len(htmlRaw), len(gbBytes), len(gbBytes))
+	fmt.Fprintln(w, "</div>")
+
+	// ⑥ 模拟主控解析结果
+	fmt.Fprintln(w, `<div class="section"><h2>⑥ 模拟主控解析结果 (vpstest.asp Split 逻辑)</h2>`)
+	if parseOK {
+		if len(parsedVMs) == 0 {
+			fmt.Fprintln(w, "<p>解析成功，但 VM 列表为空。</p>")
+		} else {
+			fmt.Fprintln(w, `<table><tr><th>VM 名称</th><th>状态</th></tr>`)
+			for _, vm := range parsedVMs {
+				fmt.Fprintf(w, "<tr><td>%s</td><td>%s</td></tr>\n", vm.Name, vm.Status)
+			}
+			fmt.Fprintln(w, "</table>")
+		}
+	} else {
+		fmt.Fprintln(w, "<p class='fail'>解析失败。请检查上方 HTML 原文是否包含三个必需标记。</p>")
+	}
+	fmt.Fprintln(w, "</div>")
+
+	// 最终结论
+	allPass := true
+	for _, c := range checks {
+		if !c.Pass {
+			allPass = false
+			break
+		}
+	}
+	fmt.Fprintln(w, `<div class="section">`)
+	if allPass {
+		fmt.Fprintln(w, `<h2 class="pass">✅ 自检结论：全部通过</h2>`)
+		fmt.Fprintln(w, "<p>受控端 act=list + cpdomain 响应格式正确，主控面板应能正常解析。</p>")
+	} else {
+		fmt.Fprintln(w, `<h2 class="fail">❌ 自检结论：存在问题</h2>`)
+		fmt.Fprintln(w, "<p>请检查上方标记为 ✗ 的检查项。常见原因：</p>")
+		fmt.Fprintln(w, "<ul>")
+		fmt.Fprintln(w, "<li>PowerShell 不可用 → 检查 Hyper-V 模块是否安装</li>")
+		fmt.Fprintln(w, "<li>GB2312 编码失败 → 检查系统是否支持 CP936 代码页</li>")
+		fmt.Fprintln(w, "<li>三标记不匹配 → HTML 格式可能被意外修改</li>")
+		fmt.Fprintln(w, "</ul>")
+	}
+	fmt.Fprintln(w, "</div>")
+
+	// 底部：当前配置信息
+	fmt.Fprintln(w, `<div class="section"><h2>当前配置</h2><table>`)
+	fmt.Fprintf(w, "<tr><td>端口</td><td>%d</td></tr>\n", cfg.Port)
+	fmt.Fprintf(w, "<tr><td>VHD 路径</td><td>%s</td></tr>\n", cfg.VHDPath)
+	fmt.Fprintf(w, "<tr><td>模板路径</td><td>%s</td></tr>\n", cfg.TemplatePath)
+	fmt.Fprintf(w, "<tr><td>默认内存(GB)</td><td>%d</td></tr>\n", cfg.DefaultMem)
+	fmt.Fprintf(w, "<tr><td>默认CPU</td><td>%d</td></tr>\n", cfg.DefaultCPU)
+	fmt.Fprintf(w, "<tr><td>默认网络</td><td>%s</td></tr>\n", cfg.DefaultNet)
+	fmt.Fprintln(w, "</table></div>")
+
+	fmt.Fprintln(w, "</body></html>")
+}
+
+// ============================================================
 // 主函数
 // ============================================================
 
@@ -1238,13 +1672,14 @@ func main() {
 	http.HandleFunc("/Adream.dll", handleAdream)
 	http.HandleFunc("/adream.dll", handleAdream)
 	http.HandleFunc("/api", handleAPI)
+	http.HandleFunc("/diag", handleDiag)
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/" {
 			jsonResponse(w, map[string]interface{}{
 				"service":     "fk150",
 				"version":     "1.0.0",
 				"description": "Hyper-V Management Agent",
-				"endpoints":   []string{"/Adream.dll", "/api"},
+				"endpoints":   []string{"/Adream.dll", "/api", "/diag"},
 			})
 			return
 		}

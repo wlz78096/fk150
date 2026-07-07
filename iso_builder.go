@@ -21,9 +21,27 @@ type isoFile struct {
 	content []byte
 }
 
-func buildIpISO(isoPath, vpsname, ip, mask, gateway, dns1, dns2, password, templatePath, vhdPath string, maxspace int, extraAry string) error {
-	// Build IP.TXT (pipe-separated, 14 fields)
-	ipTxtFields := []string{ip, mask, gateway, dns1, dns2, password, "0", "0", "0", "0", "0", "0", "0", "0"}
+func parseAdslInfo(adslinfo string) (adslUser, adslPass string) {
+	if adslinfo == "" {
+		return "", ""
+	}
+	info := strings.TrimSpace(adslinfo)
+	// 多个ADSL用空格分隔，取第一个
+	if idx := strings.Index(info, " "); idx >= 0 {
+		info = info[:idx]
+	}
+	if idx := strings.Index(info, "/"); idx >= 0 {
+		return info[:idx], info[idx+1:]
+	}
+	return info, ""
+}
+
+func buildIpISO(isoPath, vpsname, ip, mask, gateway, dns1, dns2, password, templatePath, vhdPath string, maxspace int, extraAry, adslinfo string) error {
+	// 解析 ADSL 信息
+	adslUser, adslPass := parseAdslInfo(adslinfo)
+
+	// Build IP.TXT (pipe-separated, 13 fields)
+	ipTxtFields := []string{ip, mask, gateway, dns1, dns2, password, "0", "0", "0", "0", "0", "0", "0"}
 	for i, f := range ipTxtFields {
 		if f == "" {
 			ipTxtFields[i] = "0"
@@ -35,20 +53,39 @@ func buildIpISO(isoPath, vpsname, ip, mask, gateway, dns1, dns2, password, templ
 	if extraAry == "" {
 		extraAry = fmt.Sprintf("%s$%s$%s$%s$%s$%s$#", ip, mask, gateway, dns1, dns2, "")
 	}
-	ipBat := fmt.Sprintf("150cnServer.exe installos %s %s %s %s %s %s %s %s %s 1 %d %s 0 0 0 0 0 0 0 NotCluster NOADSL- 0 0 []%s\n",
+	// ADSL 标志
+	adslFlag := "NOADSL-"
+	if adslUser != "" {
+		adslFlag = fmt.Sprintf("HAVEADSL-%s/%s", adslUser, adslPass)
+	}
+	ipBat := fmt.Sprintf("150cnServer.exe installos %s %s %s %s %s %s %s %s %s 1 %d %s 0 0 0 0 0 0 0 NotCluster %s 0 0 []%s\n",
 		vpsname, vpsname, templatePath, vhdPath,
 		ip, mask, gateway, dns1, dns2,
-		maxspace, password, extraAry)
+		maxspace, password, adslFlag, extraAry)
 
 	// Build SET.TXT
-	setTxt := fmt.Sprintf("[installos]\r\n[vpsname]%s[/vpsname]\r\n[pass]%s[/pass]\r\n[adsl][/adsl]\r\n[port][/port]\r\n[]%s\r\n",
-		vpsname, password, extraAry)
+	adslSection := ""
+	if adslUser != "" {
+		adslSection = fmt.Sprintf("[adsl]%s/%s[/adsl]", adslUser, adslPass)
+	} else {
+		adslSection = "[adsl][/adsl]"
+	}
+	setTxt := fmt.Sprintf("[installos]\r\n[vpsname]%s[/vpsname]\r\n[pass]%s[/pass]\r\n%s\r\n[port][/port]\r\n[]%s\r\n",
+		vpsname, password, adslSection, extraAry)
 
 	// Build ADSL.BAT
-	adslBat := "Rasdial.exe PPPOE  \r\n"
+	adslBat := ""
+	if adslUser != "" {
+		adslBat = fmt.Sprintf("Rasdial.exe PPPOE %s %s\n", adslUser, adslPass)
+	} else {
+		adslBat = "Rasdial.exe PPPOE  \r\n"
+	}
 
-	// Build ADSL.TXT (empty)
+	// Build ADSL.TXT
 	adslTxt := ""
+	if adslUser != "" {
+		adslTxt = fmt.Sprintf("%s/%s\n", adslUser, adslPass)
+	}
 
 	// All content is ASCII, no GBK conversion needed
 	files := []isoFile{

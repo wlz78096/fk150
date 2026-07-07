@@ -291,3 +291,431 @@
 2026/07/06 10:35:50 main.go:688: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:1612]
 2026/07/06 10:35:50 main.go:689: [Adream] Query: VPSOP
 2026/07/06 10:35:50 main.go:711: [Adream] act=list id=1612 cpdomain=www.bovps.com
+2026/07/06 11:16:07 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/06 11:16:07 main.go:1345: fk150 starting on :82
+2026/07/06 11:16:07 main.go:1346:   VHD Path:      D:\vhd
+2026/07/06 11:16:07 main.go:1347:   Template Path: D:\mupan
+2026/07/06 11:16:07 main.go:1348:   Default Net:   nat
+2026/07/06 11:26:07 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 11:26:07 main.go:767: [Adream] Method: POST
+2026/07/06 11:26:07 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 11:26:07 main.go:769: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:2048 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshit8.vhdx vlanid:0 vpsname:ceshit8]
+2026/07/06 11:26:07 main.go:770: [Adream] Query: VPSOP
+2026/07/06 11:26:07 main.go:792: [Adream] act=makevps id= cpdomain=
+2026/07/06 11:39:21 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 11:39:21 main.go:767: [Adream] Method: POST
+2026/07/06 11:39:21 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 11:39:21 main.go:769: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:2048 maxspace:30 netlimit:0 startram:0 switchname:nat switchname2: username:fhz123 vhdpath:d:\vhd\ceshit89.vhdx vlanid:0 vpsname:ceshit89]
+2026/07/06 11:39:21 main.go:770: [Adream] Query: VPSOP
+2026/07/06 11:39:21 main.go:792: [Adream] act=makevps id= cpdomain=
+2026/07/06 11:39:42 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 11:39:42 main.go:767: [Adream] Method: POST
+2026/07/06 11:39:42 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 11:39:42 main.go:769: [Adream] Body params: map[VPSOP: act:delvps backupdir:d:\vhdbackup\ vhdpath:d:\vhd\ceshit8.vhdx vpsname:ceshit8]
+2026/07/06 11:39:42 main.go:770: [Adream] Query: VPSOP
+2026/07/06 11:39:42 main.go:792: [Adream] act=delvps id= cpdomain=
+2026/07/06 11:39:42 main.go:366: [delvps] start name=ceshit8 vhdpath=d:\vhd\ceshit8.vhdx
+2026/07/06 11:39:43 main.go:374: [delvps] VM disk paths from VM: "d:\\vhd\\ceshit8.vhdx|d:\\vhd\\ceshit8-2.vhdx"
+2026/07/06 11:39:44 main.go:381: [delvps] VM removed
+2026/07/06 11:39:44 main.go:432: [delvps] deleted file: d:\vhd\ceshit8.vhdx
+2026/07/06 11:39:44 main.go:432: [delvps] deleted file: d:\vhd\ceshit8-2.vhdx
+2026/07/06 11:39:44 main.go:439: [delvps] done name=ceshit8
+2026/07/06 11:42:55 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 11:42:55 main.go:767: [Adream] Method: POST
+2026/07/06 11:42:55 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 11:42:55 main.go:769: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/06 11:42:55 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/06 11:42:55 main.go:792: [Adream] act=iwebmsg id= cpdomain=
+2026/07/06 11:42:55 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 11:42:55 main.go:767: [Adream] Method: POST
+2026/07/06 11:42:55 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 11:42:55 main.go:769: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/06 11:42:55 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/06 11:42:55 main.go:792: [Adream] act=ram id= cpdomain=
+2026/07/06 11:49:28 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 11:49:28 main.go:767: [Adream] Method: POST
+2026/07/06 11:49:28 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 11:49:28 main.go:769: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/06 11:49:28 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/06 11:49:28 main.go:792: [Adream] act=iwebmsg id= cpdomain=
+2026/07/06 11:49:29 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 11:49:29 main.go:767: [Adream] Method: POST
+2026/07/06 11:49:29 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 11:49:29 main.go:769: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/06 11:49:29 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/06 11:49:29 main.go:792: [Adream] act=ram id= cpdomain=
+2026/07/06 14:38:30 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/06 14:38:30 main.go:1345: fk150 starting on :82
+2026/07/06 14:38:30 main.go:1346:   VHD Path:      D:\vhd
+2026/07/06 14:38:30 main.go:1347:   Template Path: D:\mupan
+2026/07/06 14:38:30 main.go:1348:   Default Net:   nat
+2026/07/06 14:39:46 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 14:39:46 main.go:767: [Adream] Method: POST
+2026/07/06 14:39:46 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 14:39:46 main.go:769: [Adream] Body params: map[VPSOP: act:makevps cpunum:4 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:2048 maxspace:30 netlimit:0 startram:0 switchname:adsl switchname2: username:fhz123 vhdpath:d:\vhd\hg7.vhdx vlanid:0 vpsname:hg7]
+2026/07/06 14:39:46 main.go:770: [Adream] Query: VPSOP
+2026/07/06 14:39:46 main.go:792: [Adream] act=makevps id= cpdomain=
+2026/07/06 14:50:31 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 14:50:31 main.go:767: [Adream] Method: POST
+2026/07/06 14:50:31 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 14:50:31 main.go:769: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win7-64.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/06 14:50:31 main.go:770: [Adream] Query: VPSOP
+2026/07/06 14:50:31 main.go:792: [Adream] act=installos id= cpdomain=
+2026/07/06 14:50:31 main.go:470: [installOS] start: name=hg7 template=d:\mupan\win7-64.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/06 14:50:31 main.go:488: [installOS] template resolved: d:\mupan\win7-64.vhdx
+2026/07/06 14:50:31 main.go:491: [installOS] stopping VM...
+2026/07/06 14:50:34 main.go:494: [installOS] VM stopped
+2026/07/06 14:50:34 main.go:513: [installOS] replacing system disk...
+2026/07/06 14:50:38 main.go:518: [installOS] disk replaced, granting permissions...
+2026/07/06 14:50:38 main.go:523: [installOS] building ip.iso...
+2026/07/06 14:50:40 main.go:551: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/06 14:50:40 main.go:557: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/06 14:50:40 main.go:565: [installOS] mounting iso to VM...
+2026/07/06 14:50:43 main.go:570: [installOS] iso mounted successfully
+2026/07/06 14:50:43 main.go:578: [installOS] starting VM...
+2026/07/06 14:50:48 main.go:590: [installOS] completed successfully
+2026/07/06 15:11:43 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 15:11:43 main.go:767: [Adream] Method: POST
+2026/07/06 15:11:43 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 15:11:43 main.go:769: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/06 15:11:43 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/06 15:11:43 main.go:792: [Adream] act=iwebmsg id= cpdomain=
+2026/07/06 15:11:44 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 15:11:44 main.go:767: [Adream] Method: POST
+2026/07/06 15:11:44 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 15:11:44 main.go:769: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/06 15:11:44 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/06 15:11:44 main.go:792: [Adream] act=ram id= cpdomain=
+2026/07/06 16:21:48 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/06 16:21:48 main.go:1348: fk150 starting on :82
+2026/07/06 16:21:48 main.go:1349:   VHD Path:      D:\vhd
+2026/07/06 16:21:48 main.go:1350:   Template Path: D:\mupan
+2026/07/06 16:21:48 main.go:1351:   Default Net:   nat
+2026/07/06 16:21:58 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 16:21:58 main.go:767: [Adream] Method: POST
+2026/07/06 16:21:58 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 16:21:58 main.go:769: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win10.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/06 16:21:58 main.go:770: [Adream] Query: VPSOP
+2026/07/06 16:21:58 main.go:792: [Adream] act=installos id= cpdomain=
+2026/07/06 16:21:58 main.go:470: [installOS] start: name=hg7 template=d:\mupan\win10.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/06 16:21:58 main.go:488: [installOS] template resolved: d:\mupan\win10.vhdx
+2026/07/06 16:21:58 main.go:491: [installOS] stopping VM...
+2026/07/06 16:22:02 main.go:494: [installOS] VM stopped
+2026/07/06 16:22:02 main.go:513: [installOS] replacing system disk...
+2026/07/06 16:22:06 main.go:518: [installOS] disk replaced, granting permissions...
+2026/07/06 16:22:06 main.go:523: [installOS] building ip.iso...
+2026/07/06 16:22:07 main.go:551: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/06 16:22:07 main.go:557: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/06 16:22:07 main.go:565: [installOS] mounting iso to VM...
+2026/07/06 16:22:09 main.go:570: [installOS] iso mounted successfully
+2026/07/06 16:22:09 main.go:578: [installOS] starting VM...
+2026/07/06 16:22:14 main.go:590: [installOS] completed successfully
+2026/07/06 16:28:11 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 16:28:11 main.go:767: [Adream] Method: POST
+2026/07/06 16:28:11 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 16:28:11 main.go:769: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win7-64.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/06 16:28:11 main.go:770: [Adream] Query: VPSOP
+2026/07/06 16:28:11 main.go:792: [Adream] act=installos id= cpdomain=
+2026/07/06 16:28:11 main.go:470: [installOS] start: name=hg7 template=d:\mupan\win7-64.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/06 16:28:11 main.go:488: [installOS] template resolved: d:\mupan\win7-64.vhdx
+2026/07/06 16:28:11 main.go:491: [installOS] stopping VM...
+2026/07/06 16:28:14 main.go:494: [installOS] VM stopped
+2026/07/06 16:28:14 main.go:513: [installOS] replacing system disk...
+2026/07/06 16:28:18 main.go:518: [installOS] disk replaced, granting permissions...
+2026/07/06 16:28:18 main.go:523: [installOS] building ip.iso...
+2026/07/06 16:28:19 main.go:551: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/06 16:28:19 main.go:557: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/06 16:28:19 main.go:565: [installOS] mounting iso to VM...
+2026/07/06 16:28:21 main.go:570: [installOS] iso mounted successfully
+2026/07/06 16:28:21 main.go:578: [installOS] starting VM...
+2026/07/06 16:28:27 main.go:590: [installOS] completed successfully
+2026/07/06 16:28:47 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 16:28:47 main.go:767: [Adream] Method: POST
+2026/07/06 16:28:47 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 16:28:47 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/06 16:28:47 main.go:770: [Adream] Query: VPSOP
+2026/07/06 16:28:47 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/06 16:31:20 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 16:31:20 main.go:767: [Adream] Method: POST
+2026/07/06 16:31:20 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 16:31:20 main.go:769: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/06 16:31:20 main.go:770: [Adream] Query: VPSOP
+2026/07/06 16:31:20 main.go:792: [Adream] act=installos id= cpdomain=
+2026/07/06 16:31:20 main.go:470: [installOS] start: name=hg7 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/06 16:31:20 main.go:488: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/06 16:31:20 main.go:491: [installOS] stopping VM...
+2026/07/06 16:31:24 main.go:494: [installOS] VM stopped
+2026/07/06 16:31:24 main.go:513: [installOS] replacing system disk...
+2026/07/06 16:31:28 main.go:518: [installOS] disk replaced, granting permissions...
+2026/07/06 16:31:29 main.go:523: [installOS] building ip.iso...
+2026/07/06 16:31:29 main.go:551: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/06 16:31:29 main.go:557: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/06 16:31:29 main.go:565: [installOS] mounting iso to VM...
+2026/07/06 16:31:32 main.go:570: [installOS] iso mounted successfully
+2026/07/06 16:31:32 main.go:578: [installOS] starting VM...
+2026/07/06 16:31:37 main.go:590: [installOS] completed successfully
+2026/07/06 16:35:35 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 16:35:35 main.go:767: [Adream] Method: POST
+2026/07/06 16:35:35 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 16:35:35 main.go:769: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\ubuntu22.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/06 16:35:35 main.go:770: [Adream] Query: VPSOP
+2026/07/06 16:35:35 main.go:792: [Adream] act=installos id= cpdomain=
+2026/07/06 16:35:35 main.go:470: [installOS] start: name=hg7 template=d:\mupan\ubuntu22.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/06 16:35:35 main.go:488: [installOS] template resolved: d:\mupan\ubuntu22.vhdx
+2026/07/06 16:35:35 main.go:491: [installOS] stopping VM...
+2026/07/06 16:35:39 main.go:494: [installOS] VM stopped
+2026/07/06 16:35:39 main.go:513: [installOS] replacing system disk...
+2026/07/06 16:35:43 main.go:518: [installOS] disk replaced, granting permissions...
+2026/07/06 16:35:43 main.go:523: [installOS] building ip.iso...
+2026/07/06 16:35:44 main.go:551: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/06 16:35:44 main.go:557: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/06 16:35:44 main.go:565: [installOS] mounting iso to VM...
+2026/07/06 16:35:46 main.go:570: [installOS] iso mounted successfully
+2026/07/06 16:35:46 main.go:578: [installOS] starting VM...
+2026/07/06 16:35:52 main.go:590: [installOS] completed successfully
+2026/07/06 16:42:41 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 16:42:41 main.go:767: [Adream] Method: POST
+2026/07/06 16:42:41 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 16:42:41 main.go:769: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/06 16:42:41 main.go:770: [Adream] Query: VPSOP
+2026/07/06 16:42:41 main.go:792: [Adream] act=installos id= cpdomain=
+2026/07/06 16:42:41 main.go:470: [installOS] start: name=hg7 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/06 16:42:41 main.go:488: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/06 16:42:41 main.go:491: [installOS] stopping VM...
+2026/07/06 16:42:45 main.go:494: [installOS] VM stopped
+2026/07/06 16:42:45 main.go:513: [installOS] replacing system disk...
+2026/07/06 16:42:48 main.go:518: [installOS] disk replaced, granting permissions...
+2026/07/06 16:42:49 main.go:523: [installOS] building ip.iso...
+2026/07/06 16:42:49 main.go:551: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/06 16:42:49 main.go:557: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/06 16:42:49 main.go:565: [installOS] mounting iso to VM...
+2026/07/06 16:42:52 main.go:570: [installOS] iso mounted successfully
+2026/07/06 16:42:52 main.go:578: [installOS] starting VM...
+2026/07/06 16:42:57 main.go:590: [installOS] completed successfully
+2026/07/06 16:52:42 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 16:52:42 main.go:767: [Adream] Method: POST
+2026/07/06 16:52:42 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 16:52:42 main.go:769: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win2003.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/06 16:52:42 main.go:770: [Adream] Query: VPSOP
+2026/07/06 16:52:42 main.go:792: [Adream] act=installos id= cpdomain=
+2026/07/06 16:52:42 main.go:470: [installOS] start: name=hg7 template=d:\mupan\win2003.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/06 16:52:42 main.go:488: [installOS] template resolved: d:\mupan\win2003.vhdx
+2026/07/06 16:52:42 main.go:491: [installOS] stopping VM...
+2026/07/06 16:52:46 main.go:494: [installOS] VM stopped
+2026/07/06 16:52:46 main.go:513: [installOS] replacing system disk...
+2026/07/06 16:52:50 main.go:518: [installOS] disk replaced, granting permissions...
+2026/07/06 16:52:50 main.go:523: [installOS] building ip.iso...
+2026/07/06 16:52:51 main.go:551: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/06 16:52:51 main.go:557: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/06 16:52:51 main.go:565: [installOS] mounting iso to VM...
+2026/07/06 16:52:53 main.go:570: [installOS] iso mounted successfully
+2026/07/06 16:52:53 main.go:578: [installOS] starting VM...
+2026/07/06 16:52:58 main.go:590: [installOS] completed successfully
+2026/07/06 17:05:03 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/06 17:05:03 main.go:767: [Adream] Method: POST
+2026/07/06 17:05:03 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 17:05:03 main.go:769: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\stgwin10.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/06 17:05:03 main.go:770: [Adream] Query: VPSOP
+2026/07/06 17:05:03 main.go:792: [Adream] act=installos id= cpdomain=
+2026/07/06 17:05:03 main.go:470: [installOS] start: name=hg7 template=d:\mupan\stgwin10.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/06 17:05:03 main.go:488: [installOS] template resolved: d:\mupan\stgwin10.vhdx
+2026/07/06 17:05:03 main.go:491: [installOS] stopping VM...
+2026/07/06 17:05:07 main.go:494: [installOS] VM stopped
+2026/07/06 17:05:07 main.go:513: [installOS] replacing system disk...
+2026/07/06 17:05:11 main.go:518: [installOS] disk replaced, granting permissions...
+2026/07/06 17:05:11 main.go:523: [installOS] building ip.iso...
+2026/07/06 17:05:12 main.go:551: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/06 17:05:12 main.go:557: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/06 17:05:12 main.go:565: [installOS] mounting iso to VM...
+2026/07/06 17:05:14 main.go:570: [installOS] iso mounted successfully
+2026/07/06 17:05:14 main.go:578: [installOS] starting VM...
+2026/07/06 17:05:20 main.go:590: [installOS] completed successfully
+2026/07/06 18:03:06 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 18:03:06 main.go:767: [Adream] Method: POST
+2026/07/06 18:03:06 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 18:03:06 main.go:769: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/06 18:03:06 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/06 18:03:06 main.go:792: [Adream] act=iwebmsg id= cpdomain=
+2026/07/06 18:03:07 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/06 18:03:07 main.go:767: [Adream] Method: POST
+2026/07/06 18:03:07 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/06 18:03:07 main.go:769: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/06 18:03:07 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/06 18:03:07 main.go:792: [Adream] act=ram id= cpdomain=
+2026/07/07 08:01:59 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/07 08:01:59 main.go:767: [Adream] Method: POST
+2026/07/07 08:01:59 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 08:01:59 main.go:769: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/07 08:01:59 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/07 08:01:59 main.go:792: [Adream] act=iwebmsg id= cpdomain=
+2026/07/07 08:02:00 main.go:766: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/07 08:02:00 main.go:767: [Adream] Method: POST
+2026/07/07 08:02:00 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 08:02:00 main.go:769: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/07 08:02:00 main.go:770: [Adream] Query: ShowAllDrive
+2026/07/07 08:02:00 main.go:792: [Adream] act=ram id= cpdomain=
+2026/07/07 11:23:41 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:23:41 main.go:767: [Adream] Method: POST
+2026/07/07 11:23:41 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:23:41 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:23:41 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:23:41 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:23:52 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:23:52 main.go:767: [Adream] Method: POST
+2026/07/07 11:23:52 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:23:52 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:23:52 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:23:52 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:25:11 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:25:11 main.go:767: [Adream] Method: POST
+2026/07/07 11:25:11 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:25:11 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:25:11 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:25:11 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:27:07 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:27:07 main.go:767: [Adream] Method: POST
+2026/07/07 11:27:07 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:27:07 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:27:07 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:27:07 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:27:19 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:27:19 main.go:767: [Adream] Method: POST
+2026/07/07 11:27:19 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:27:19 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:27:19 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:27:19 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:27:49 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:27:49 main.go:767: [Adream] Method: POST
+2026/07/07 11:27:49 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:27:49 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:27:49 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:27:49 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:38:59 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:38:59 main.go:767: [Adream] Method: POST
+2026/07/07 11:38:59 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:38:59 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:38:59 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:38:59 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:39:39 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:39:39 main.go:767: [Adream] Method: POST
+2026/07/07 11:39:39 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:39:39 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:39:39 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:39:39 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:41:35 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:41:35 main.go:767: [Adream] Method: POST
+2026/07/07 11:41:35 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:41:35 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:41:35 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:41:35 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:46:37 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:46:37 main.go:767: [Adream] Method: POST
+2026/07/07 11:46:37 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:46:37 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:46:37 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:46:37 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:46:53 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:46:53 main.go:767: [Adream] Method: POST
+2026/07/07 11:46:53 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:46:53 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:46:53 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:46:53 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 11:49:36 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 11:49:36 main.go:767: [Adream] Method: POST
+2026/07/07 11:49:36 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 11:49:36 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 11:49:36 main.go:770: [Adream] Query: VPSOP
+2026/07/07 11:49:36 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 14:12:27 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/07 14:12:27 main.go:1348: fk150 starting on :82
+2026/07/07 14:12:27 main.go:1349:   VHD Path:      D:\vhd
+2026/07/07 14:12:27 main.go:1350:   Template Path: D:\mupan
+2026/07/07 14:12:27 main.go:1351:   Default Net:   nat
+2026/07/07 14:12:36 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 14:12:36 main.go:767: [Adream] Method: POST
+2026/07/07 14:12:36 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 14:12:36 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 14:12:36 main.go:770: [Adream] Query: VPSOP
+2026/07/07 14:12:36 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 14:31:01 main.go:766: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 14:31:01 main.go:767: [Adream] Method: POST
+2026/07/07 14:31:01 main.go:768: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 14:31:01 main.go:769: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 14:31:01 main.go:770: [Adream] Query: VPSOP
+2026/07/07 14:31:01 main.go:792: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 16:13:27 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/07 16:13:27 main.go:1657: fk150 starting on :82
+2026/07/07 16:13:27 main.go:1658:   VHD Path:      D:\vhd
+2026/07/07 16:13:27 main.go:1659:   Template Path: D:\mupan
+2026/07/07 16:13:27 main.go:1660:   Default Net:   nat
+2026/07/07 16:13:27 main.go:1663: Server failed: listen tcp :82: bind: An attempt was made to access a socket in a way forbidden by its access permissions.
+2026/07/07 16:15:27 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/07 16:15:28 main.go:1657: fk150 starting on :82
+2026/07/07 16:15:28 main.go:1658:   VHD Path:      D:\vhd
+2026/07/07 16:15:28 main.go:1659:   Template Path: D:\mupan
+2026/07/07 16:15:28 main.go:1660:   Default Net:   nat
+2026/07/07 16:19:32 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/07 16:19:32 main.go:1661: fk150 starting on :82
+2026/07/07 16:19:32 main.go:1662:   VHD Path:      D:\vhd
+2026/07/07 16:19:32 main.go:1663:   Template Path: D:\mupan
+2026/07/07 16:19:32 main.go:1664:   Default Net:   nat
+2026/07/07 16:23:55 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/07 16:23:55 main.go:1691: fk150 starting on :82
+2026/07/07 16:23:55 main.go:1692:   VHD Path:      D:\vhd
+2026/07/07 16:23:55 main.go:1693:   Template Path: D:\mupan
+2026/07/07 16:23:55 main.go:1694:   Default Net:   nat
+2026/07/07 16:25:04 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/07 16:25:04 main.go:1691: fk150 starting on :82
+2026/07/07 16:25:04 main.go:1692:   VHD Path:      D:\vhd
+2026/07/07 16:25:04 main.go:1693:   Template Path: D:\mupan
+2026/07/07 16:25:04 main.go:1694:   Default Net:   nat
+2026/07/07 16:25:18 main.go:831: [Adream] URL: /Adream.dll
+2026/07/07 16:25:18 main.go:832: [Adream] Method: POST
+2026/07/07 16:25:18 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 16:25:18 main.go:834: [Adream] Body params: map[act:list cpdomain:test.150cn.com id:1]
+2026/07/07 16:25:18 main.go:835: [Adream] Query: 
+2026/07/07 16:25:18 main.go:857: [Adream] act=list id=1 cpdomain=test.150cn.com
+2026/07/07 16:34:47 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 16:34:47 main.go:832: [Adream] Method: POST
+2026/07/07 16:34:47 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 16:34:47 main.go:834: [Adream] Body params: map[VPSOP: act:list cpdomain:www.bovps.com id:547]
+2026/07/07 16:34:47 main.go:835: [Adream] Query: VPSOP
+2026/07/07 16:34:47 main.go:857: [Adream] act=list id=547 cpdomain=www.bovps.com
+2026/07/07 16:35:26 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 16:35:26 main.go:832: [Adream] Method: POST
+2026/07/07 16:35:26 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 16:35:26 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114764/123789 ip:192.168.198.9 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.9$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win10.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hgceshi1.vhdx vpsname:hgceshi1]
+2026/07/07 16:35:26 main.go:835: [Adream] Query: VPSOP
+2026/07/07 16:35:26 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 16:35:26 main.go:535: [installOS] start: name=hgceshi1 template=d:\mupan\win10.vhdx vhd=d:\vhd\hgceshi1.vhdx ip=192.168.198.9
+2026/07/07 16:35:26 main.go:553: [installOS] template resolved: d:\mupan\win10.vhdx
+2026/07/07 16:35:26 main.go:556: [installOS] stopping VM...
+2026/07/07 16:35:30 main.go:559: [installOS] VM stopped
+2026/07/07 16:35:30 main.go:578: [installOS] replacing system disk...
+2026/07/07 16:35:34 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 16:35:35 main.go:588: [installOS] building ip.iso...
+2026/07/07 16:35:37 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 16:35:37 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\hgceshi1.iso
+2026/07/07 16:35:37 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 16:35:40 main.go:635: [installOS] iso mounted successfully
+2026/07/07 16:35:40 main.go:643: [installOS] starting VM...
+2026/07/07 16:35:45 main.go:655: [installOS] completed successfully
+2026/07/07 16:37:19 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 16:37:19 main.go:832: [Adream] Method: POST
+2026/07/07 16:37:19 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 16:37:19 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391114482/123789 ip:192.168.198.8 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.8$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win10.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\hg7.vhdx vpsname:hg7]
+2026/07/07 16:37:19 main.go:835: [Adream] Query: VPSOP
+2026/07/07 16:37:19 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 16:37:19 main.go:535: [installOS] start: name=hg7 template=d:\mupan\win10.vhdx vhd=d:\vhd\hg7.vhdx ip=192.168.198.8
+2026/07/07 16:37:19 main.go:553: [installOS] template resolved: d:\mupan\win10.vhdx
+2026/07/07 16:37:19 main.go:556: [installOS] stopping VM...
+2026/07/07 16:37:23 main.go:559: [installOS] VM stopped
+2026/07/07 16:37:23 main.go:578: [installOS] replacing system disk...
+2026/07/07 16:37:27 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 16:37:28 main.go:588: [installOS] building ip.iso...
+2026/07/07 16:37:28 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 16:37:28 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\hg7.iso
+2026/07/07 16:37:28 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 16:37:31 main.go:635: [installOS] iso mounted successfully
+2026/07/07 16:37:31 main.go:643: [installOS] starting VM...
+2026/07/07 16:37:36 main.go:655: [installOS] completed successfully

@@ -36,7 +36,43 @@ func parseAdslInfo(adslinfo string) (adslUser, adslPass string) {
 	return info, ""
 }
 
+// cleanExtraAry 清理 extraAry（iparycon）字符串中的 "NULL" 占位符。
+// 主控面板的 iparycon 格式为 "$" 分隔的字段，例如：
+//   "192.168.1.1$255.255.255.0$192.168.1.1$223.5.5.5$223.6.6.6$NULL$adsl#"
+// 其中 "NULL" 是 ASP/SQL Server 在字段为空时的字面量，需要替换为空字符串。
+// 注意：不替换 "NOADSL"、"HAVEADSL" 等有效关键字。
+func cleanExtraAry(s string) string {
+	if s == "" {
+		return s
+	}
+	fields := strings.Split(s, "$")
+	for i, f := range fields {
+		trimmed := strings.TrimSpace(f)
+		lower := strings.ToLower(trimmed)
+		if lower == "null" || lower == "none" || lower == "<nil>" {
+			fields[i] = ""
+		}
+	}
+	return strings.Join(fields, "$")
+}
+
 func buildIpISO(isoPath, vpsname, ip, mask, gateway, dns1, dns2, password, templatePath, vhdPath string, maxspace int, extraAry, adslinfo string) error {
+	// 清理所有参数的 "NULL" 占位符（主控 ASP/SQL Server 在字段为空时发送 "NULL"）
+	cleanNull := func(s string) string {
+		if strings.EqualFold(strings.TrimSpace(s), "null") || strings.EqualFold(strings.TrimSpace(s), "none") {
+			return ""
+		}
+		return s
+	}
+	ip = cleanNull(ip)
+	mask = cleanNull(mask)
+	gateway = cleanNull(gateway)
+	dns1 = cleanNull(dns1)
+	dns2 = cleanNull(dns2)
+	password = cleanNull(password)
+	adslinfo = cleanNull(adslinfo)
+	extraAry = cleanExtraAry(cleanNull(extraAry))
+
 	// 解析 ADSL 信息
 	adslUser, adslPass := parseAdslInfo(adslinfo)
 
@@ -47,7 +83,7 @@ func buildIpISO(isoPath, vpsname, ip, mask, gateway, dns1, dns2, password, templ
 			ipTxtFields[i] = "0"
 		}
 	}
-	ipTxt := strings.Join(ipTxtFields, "|") + "\n"
+	ipTxt := strings.Join(ipTxtFields, "|")
 
 	// Build IP.BAT
 	if extraAry == "" {
@@ -58,7 +94,7 @@ func buildIpISO(isoPath, vpsname, ip, mask, gateway, dns1, dns2, password, templ
 	if adslUser != "" {
 		adslFlag = fmt.Sprintf("HAVEADSL-%s/%s", adslUser, adslPass)
 	}
-	ipBat := fmt.Sprintf("150cnServer.exe installos %s %s %s %s %s %s %s %s %s 1 %d %s 0 0 0 0 0 0 0 NotCluster %s 0 0 []%s\n",
+	ipBat := fmt.Sprintf("150cnServer.exe installos %s %s %s %s %s %s %s %s %s 1 %d %s 0 0 0 0 0 0 0 NotCluster %s 0 0 []%s",
 		vpsname, vpsname, templatePath, vhdPath,
 		ip, mask, gateway, dns1, dns2,
 		maxspace, password, adslFlag, extraAry)
@@ -70,21 +106,21 @@ func buildIpISO(isoPath, vpsname, ip, mask, gateway, dns1, dns2, password, templ
 	} else {
 		adslSection = "[adsl][/adsl]"
 	}
-	setTxt := fmt.Sprintf("[installos]\r\n[vpsname]%s[/vpsname]\r\n[pass]%s[/pass]\r\n%s\r\n[port][/port]\r\n[]%s\r\n",
+	setTxt := fmt.Sprintf("[installos]\r\n[vpsname]%s[/vpsname]\r\n[pass]%s[/pass]\r\n%s\r\n[port][/port]\r\n[]%s",
 		vpsname, password, adslSection, extraAry)
 
 	// Build ADSL.BAT
 	adslBat := ""
 	if adslUser != "" {
-		adslBat = fmt.Sprintf("Rasdial.exe PPPOE %s %s\n", adslUser, adslPass)
+		adslBat = fmt.Sprintf("Rasdial.exe PPPOE %s %s", adslUser, adslPass)
 	} else {
-		adslBat = "Rasdial.exe PPPOE  \r\n"
+		adslBat = "Rasdial.exe PPPOE  "
 	}
 
 	// Build ADSL.TXT
 	adslTxt := ""
 	if adslUser != "" {
-		adslTxt = fmt.Sprintf("%s/%s\n", adslUser, adslPass)
+		adslTxt = fmt.Sprintf("%s/%s", adslUser, adslPass)
 	}
 
 	// All content is ASCII, no GBK conversion needed

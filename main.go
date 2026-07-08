@@ -583,61 +583,33 @@ Write-Output '{"success":true}'
 	log.Printf("[installOS] disk replaced, granting permissions...")
 	grantVHDPermissions(vhdPath)
 
-	// Build and mount ip.iso if IP or password is provided
-	if ip != "" || password != "" {
-		log.Printf("[installOS] building ip.iso...")
-		isoDir := filepath.Join(cfg.VHDPath, "ipiso")
-		os.MkdirAll(isoDir, 0755)
-		isoPath := filepath.Join(isoDir, name+".iso")
+		// Build and mount ip.iso if IP or password is provided
+		if ip != "" || password != "" {
+			log.Printf("[installOS] building ip.iso...")
+			isoDir := filepath.Join(cfg.VHDPath, "ipiso")
+			os.MkdirAll(isoDir, 0755)
+			isoPath := filepath.Join(isoDir, name+".iso")
 
-		// Use Python to build ISO (more reliable than custom ISO9660 implementation)
-		pyScript := fmt.Sprintf(`
-import sys
-sys.path.insert(0, r'C:\CloudAgent')
-from services.iso_builder import build_ip_iso
-build_ip_iso(
-    iso_path=r'%s',
-    vpsname=r'%s',
-    ip=r'%s',
-    mask=r'%s',
-    gateway=r'%s',
-    dns1=r'%s',
-    dns2=r'%s',
-    password=r'%s',
-    template_path=r'%s',
-    vhd_path=r'%s',
-    maxspace=%d,
-    extra_ary=r'%s'
-)
-print('ISO built successfully')
-`, isoPath, name, ip, mask, gateway, dns1, dns2, password, templatePath, vhdPath, maxSpace, extraAry)
-
-		if _, err := runPS(fmt.Sprintf("python -c \"%s\"", strings.ReplaceAll(pyScript, "\"", "\\\"")), 30); err != nil {
-			log.Printf("[installOS] build ip.iso via Python failed: %v, trying Go implementation", err)
-			// Fallback to Go implementation
-			err = buildIpISO(isoPath, name, ip, mask, gateway, dns1, dns2, password, templatePath, vhdPath, maxSpace, extraAry, adslinfo)
-			if err != nil {
+			// 直接使用 Go 实现构建 ISO（避免 Python 路径丢失 adslinfo 参数）
+			if err := buildIpISO(isoPath, name, ip, mask, gateway, dns1, dns2, password, templatePath, vhdPath, maxSpace, extraAry, adslinfo); err != nil {
 				log.Printf("[installOS] build ip.iso failed: %v", err)
 			} else {
-				log.Printf("[installOS] ip.iso built (Go): %s", isoPath)
+				log.Printf("[installOS] ip.iso built: %s", isoPath)
 			}
-		} else {
-			log.Printf("[installOS] ip.iso built (Python): %s", isoPath)
-		}
 
-		if _, err := os.Stat(isoPath); err == nil {
-			// Mount ISO to VM's DVD drive
-			log.Printf("[installOS] mounting iso to VM...")
-			mountCmd := fmt.Sprintf(`$vm = Get-VM -Name '%s'; $dvd = Get-VMDvdDrive -VM $vm -ErrorAction SilentlyContinue; if ($dvd) { Set-VMDvdDrive -VMDvdDrive $dvd -Path '%s' } else { Add-VMDvdDrive -VM $vm -Path '%s' }`, name, isoPath, isoPath)
-			if _, err := runPS(mountCmd, 30); err != nil {
-				log.Printf("[installOS] mount iso failed: %v", err)
+			if _, err := os.Stat(isoPath); err == nil {
+				// Mount ISO to VM's DVD drive
+				log.Printf("[installOS] mounting iso to VM...")
+				mountCmd := fmt.Sprintf(`$vm = Get-VM -Name '%s'; $dvd = Get-VMDvdDrive -VM $vm -ErrorAction SilentlyContinue; if ($dvd) { Set-VMDvdDrive -VMDvdDrive $dvd -Path '%s' } else { Add-VMDvdDrive -VM $vm -Path '%s' }`, name, isoPath, isoPath)
+				if _, err := runPS(mountCmd, 30); err != nil {
+					log.Printf("[installOS] mount iso failed: %v", err)
+				} else {
+					log.Printf("[installOS] iso mounted successfully")
+				}
 			} else {
-				log.Printf("[installOS] iso mounted successfully")
+				log.Printf("[installOS] iso file not found: %s", isoPath)
 			}
-		} else {
-			log.Printf("[installOS] iso file not found: %s", isoPath)
 		}
-	}
 
 	// 启动 VM
 	log.Printf("[installOS] starting VM...")
@@ -771,13 +743,26 @@ func adreamError(w http.ResponseWriter, id, msg string) {
 // 参数解析
 // ============================================================
 
+// isNullStr 判断字符串是否为数据库/ASP 风格的空值标记。
+// 主控面板（ASP + SQL Server）在字段为空时可能发送 "NULL"、"None" 等字面量，
+// 受控端需要将其视为空字符串，否则会写入 SET.TXT 导致 VM 配置异常。
+func isNullStr(s string) bool {
+	s = strings.TrimSpace(s)
+	lower := strings.ToLower(s)
+	return lower == "null" || lower == "none" || lower == "<nil>"
+}
+
 func getParam(r *http.Request, body map[string]string, key string) string {
 	// 先查 POST body
-	if v, ok := body[key]; ok && v != "" {
+	if v, ok := body[key]; ok && v != "" && !isNullStr(v) {
 		return v
 	}
 	// 再查 query string
-	return r.URL.Query().Get(key)
+	v := r.URL.Query().Get(key)
+	if isNullStr(v) {
+		return ""
+	}
+	return v
 }
 
 func parseBody(r *http.Request) map[string]string {
@@ -1120,36 +1105,10 @@ func handleAdream(w http.ResponseWriter, r *http.Request) {
 		os.MkdirAll(isoDir, 0755)
 		isoPath := filepath.Join(isoDir, vmName+".iso")
 
-		// 使用 Python 构建 ISO
-		pyScript := fmt.Sprintf(`
-import sys
-sys.path.insert(0, r'C:\CloudAgent')
-from services.iso_builder import build_ip_iso
-build_ip_iso(
-    iso_path=r'%s',
-    vpsname=r'%s',
-    ip=r'%s',
-    mask=r'%s',
-    gateway=r'%s',
-    dns1=r'%s',
-    dns2=r'%s',
-    password=r'%s',
-    template_path=r'%s',
-    vhd_path=r'%s',
-    maxspace=%d,
-    extra_ary=r'%s'
-)
-print('ISO built successfully')
-`, isoPath, vmName, ip, mask, gw, dns1, dns2, password, tplPath, vhdPath, maxSpace, extraAry)
-
-		if _, err := runPS(fmt.Sprintf("python -c \"%s\"", strings.ReplaceAll(pyScript, "\"", "\\\"")), 30); err != nil {
-			log.Printf("[setippass] build ip.iso via Python failed: %v", err)
-			// Fallback to Go implementation
-			err = buildIpISO(isoPath, vmName, ip, mask, gw, dns1, dns2, password, tplPath, vhdPath, maxSpace, extraAry, adslinfo)
-			if err != nil {
-				adreamError(w, nodeID, "build ip.iso failed: "+err.Error())
-				return
-			}
+		// 直接使用 Go 实现构建 ISO（避免 Python 路径丢失 adslinfo 参数）
+		if err := buildIpISO(isoPath, vmName, ip, mask, gw, dns1, dns2, password, tplPath, vhdPath, maxSpace, extraAry, adslinfo); err != nil {
+			adreamError(w, nodeID, "build ip.iso failed: "+err.Error())
+			return
 		}
 
 		log.Printf("[setippass] ip.iso built: %s", isoPath)

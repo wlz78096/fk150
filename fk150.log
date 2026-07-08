@@ -719,3 +719,488 @@
 2026/07/07 16:37:31 main.go:635: [installOS] iso mounted successfully
 2026/07/07 16:37:31 main.go:643: [installOS] starting VM...
 2026/07/07 16:37:36 main.go:655: [installOS] completed successfully
+2026/07/07 17:27:48 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:27:48 main.go:832: [Adream] Method: POST
+2026/07/07 17:27:48 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:27:48 main.go:834: [Adream] Body params: map[VPSOP: act:makevps cpunum:2 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:1024 maxspace:30 netlimit:0 startram:0 switchname:adsl switchname2: username:fhz123 vhdpath:d:\vhd\ceshihg11.vhdx vlanid:0 vpsname:ceshihg11]
+2026/07/07 17:27:48 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:27:48 main.go:857: [Adream] act=makevps id= cpdomain=
+2026/07/07 17:28:05 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:28:05 main.go:832: [Adream] Method: POST
+2026/07/07 17:28:05 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:28:05 main.go:834: [Adream] Body params: map[VPSOP: act:makevps cpunum:2 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:1024 maxspace:30 netlimit:0 startram:0 switchname:adsl switchname2: username:fhz123 vhdpath:d:\vhd\ceshihg12.vhdx vlanid:0 vpsname:ceshihg12]
+2026/07/07 17:28:05 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:28:05 main.go:857: [Adream] act=makevps id= cpdomain=
+2026/07/07 17:28:20 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:28:20 main.go:832: [Adream] Method: POST
+2026/07/07 17:28:20 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:28:20 main.go:834: [Adream] Body params: map[VPSOP: act:makevps cpunum:2 maxcpu:90 maxiops:0 maxiops2:0 maxmbps8:5 maxram:1024 maxspace:30 netlimit:0 startram:0 switchname:adsl switchname2: username:fhz123 vhdpath:d:\vhd\ceshihg13.vhdx vlanid:0 vpsname:ceshihg13]
+2026/07/07 17:28:20 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:28:20 main.go:857: [Adream] act=makevps id= cpdomain=
+2026/07/07 17:28:52 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:28:52 main.go:832: [Adream] Method: POST
+2026/07/07 17:28:52 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:28:52 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391126036/123789 ip:192.168.198.18 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.18$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win7-64.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg11.vhdx vpsname:ceshihg11]
+2026/07/07 17:28:52 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:28:52 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:28:52 main.go:535: [installOS] start: name=ceshihg11 template=d:\mupan\win7-64.vhdx vhd=d:\vhd\ceshihg11.vhdx ip=192.168.198.18
+2026/07/07 17:28:52 main.go:553: [installOS] template resolved: d:\mupan\win7-64.vhdx
+2026/07/07 17:28:52 main.go:556: [installOS] stopping VM...
+2026/07/07 17:28:55 main.go:559: [installOS] VM stopped
+2026/07/07 17:28:55 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:28:58 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:28:59 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:28:59 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:28:59 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg11.iso
+2026/07/07 17:28:59 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:29:01 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:29:01 main.go:643: [installOS] starting VM...
+2026/07/07 17:29:07 main.go:655: [installOS] completed successfully
+2026/07/07 17:29:08 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:29:08 main.go:832: [Adream] Method: POST
+2026/07/07 17:29:08 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:29:08 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107166/147258 ip:192.168.198.21 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.21$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win7-64.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg12.vhdx vpsname:ceshihg12]
+2026/07/07 17:29:08 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:29:08 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:29:08 main.go:535: [installOS] start: name=ceshihg12 template=d:\mupan\win7-64.vhdx vhd=d:\vhd\ceshihg12.vhdx ip=192.168.198.21
+2026/07/07 17:29:08 main.go:553: [installOS] template resolved: d:\mupan\win7-64.vhdx
+2026/07/07 17:29:08 main.go:556: [installOS] stopping VM...
+2026/07/07 17:29:11 main.go:559: [installOS] VM stopped
+2026/07/07 17:29:11 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:29:15 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:29:15 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:29:16 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:29:16 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg12.iso
+2026/07/07 17:29:16 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:29:18 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:29:18 main.go:643: [installOS] starting VM...
+2026/07/07 17:29:24 main.go:655: [installOS] completed successfully
+2026/07/07 17:29:24 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:29:24 main.go:832: [Adream] Method: POST
+2026/07/07 17:29:24 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:29:24 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win7-64.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/07 17:29:24 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:29:24 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:29:24 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\win7-64.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/07 17:29:24 main.go:553: [installOS] template resolved: d:\mupan\win7-64.vhdx
+2026/07/07 17:29:24 main.go:556: [installOS] stopping VM...
+2026/07/07 17:29:27 main.go:559: [installOS] VM stopped
+2026/07/07 17:29:27 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:29:31 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:29:32 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:29:32 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:29:32 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg13.iso
+2026/07/07 17:29:32 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:29:35 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:29:35 main.go:643: [installOS] starting VM...
+2026/07/07 17:29:40 main.go:655: [installOS] completed successfully
+2026/07/07 17:35:09 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:35:09 main.go:832: [Adream] Method: POST
+2026/07/07 17:35:09 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:35:09 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391126036/123789 ip:192.168.198.18 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.18$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg11.vhdx vpsname:ceshihg11]
+2026/07/07 17:35:09 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:35:09 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:35:09 main.go:535: [installOS] start: name=ceshihg11 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg11.vhdx ip=192.168.198.18
+2026/07/07 17:35:09 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/07 17:35:09 main.go:556: [installOS] stopping VM...
+2026/07/07 17:35:13 main.go:559: [installOS] VM stopped
+2026/07/07 17:35:13 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:35:16 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:35:17 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:35:17 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:35:17 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg11.iso
+2026/07/07 17:35:17 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:35:20 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:35:20 main.go:643: [installOS] starting VM...
+2026/07/07 17:35:25 main.go:655: [installOS] completed successfully
+2026/07/07 17:35:25 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:35:25 main.go:832: [Adream] Method: POST
+2026/07/07 17:35:25 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:35:25 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107166/147258 ip:192.168.198.21 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.21$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg12.vhdx vpsname:ceshihg12]
+2026/07/07 17:35:25 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:35:25 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:35:25 main.go:535: [installOS] start: name=ceshihg12 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg12.vhdx ip=192.168.198.21
+2026/07/07 17:35:25 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/07 17:35:25 main.go:556: [installOS] stopping VM...
+2026/07/07 17:35:29 main.go:559: [installOS] VM stopped
+2026/07/07 17:35:29 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:35:32 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:35:32 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:35:33 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:35:33 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg12.iso
+2026/07/07 17:35:33 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:35:35 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:35:35 main.go:643: [installOS] starting VM...
+2026/07/07 17:35:41 main.go:655: [installOS] completed successfully
+2026/07/07 17:35:41 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:35:41 main.go:832: [Adream] Method: POST
+2026/07/07 17:35:41 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:35:41 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/07 17:35:41 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:35:41 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:35:41 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/07 17:35:41 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/07 17:35:41 main.go:556: [installOS] stopping VM...
+2026/07/07 17:35:45 main.go:559: [installOS] VM stopped
+2026/07/07 17:35:45 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:35:49 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:35:49 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:35:51 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:35:51 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg13.iso
+2026/07/07 17:35:51 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:35:53 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:35:53 main.go:643: [installOS] starting VM...
+2026/07/07 17:35:59 main.go:655: [installOS] completed successfully
+2026/07/07 17:39:05 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:39:05 main.go:832: [Adream] Method: POST
+2026/07/07 17:39:05 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:39:05 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391126036/123789 ip:192.168.198.18 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.18$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\ubuntu22.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg11.vhdx vpsname:ceshihg11]
+2026/07/07 17:39:05 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:39:05 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:39:05 main.go:535: [installOS] start: name=ceshihg11 template=d:\mupan\ubuntu22.vhdx vhd=d:\vhd\ceshihg11.vhdx ip=192.168.198.18
+2026/07/07 17:39:05 main.go:553: [installOS] template resolved: d:\mupan\ubuntu22.vhdx
+2026/07/07 17:39:05 main.go:556: [installOS] stopping VM...
+2026/07/07 17:39:09 main.go:559: [installOS] VM stopped
+2026/07/07 17:39:09 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:39:12 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:39:12 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:39:13 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:39:13 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg11.iso
+2026/07/07 17:39:13 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:39:15 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:39:15 main.go:643: [installOS] starting VM...
+2026/07/07 17:39:21 main.go:655: [installOS] completed successfully
+2026/07/07 17:39:21 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:39:21 main.go:832: [Adream] Method: POST
+2026/07/07 17:39:21 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:39:21 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107166/147258 ip:192.168.198.21 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.21$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\ubuntu22.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg12.vhdx vpsname:ceshihg12]
+2026/07/07 17:39:21 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:39:21 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:39:21 main.go:535: [installOS] start: name=ceshihg12 template=d:\mupan\ubuntu22.vhdx vhd=d:\vhd\ceshihg12.vhdx ip=192.168.198.21
+2026/07/07 17:39:21 main.go:553: [installOS] template resolved: d:\mupan\ubuntu22.vhdx
+2026/07/07 17:39:21 main.go:556: [installOS] stopping VM...
+2026/07/07 17:39:25 main.go:559: [installOS] VM stopped
+2026/07/07 17:39:25 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:39:28 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:39:29 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:39:30 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:39:30 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg12.iso
+2026/07/07 17:39:30 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:39:32 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:39:32 main.go:643: [installOS] starting VM...
+2026/07/07 17:39:37 main.go:655: [installOS] completed successfully
+2026/07/07 17:39:37 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:39:37 main.go:832: [Adream] Method: POST
+2026/07/07 17:39:37 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:39:37 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\ubuntu22.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/07 17:39:37 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:39:37 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:39:37 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\ubuntu22.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/07 17:39:37 main.go:553: [installOS] template resolved: d:\mupan\ubuntu22.vhdx
+2026/07/07 17:39:37 main.go:556: [installOS] stopping VM...
+2026/07/07 17:39:41 main.go:559: [installOS] VM stopped
+2026/07/07 17:39:41 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:39:45 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:39:45 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:39:46 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:39:46 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg13.iso
+2026/07/07 17:39:46 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:39:48 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:39:48 main.go:643: [installOS] starting VM...
+2026/07/07 17:39:53 main.go:655: [installOS] completed successfully
+2026/07/07 17:45:51 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:45:51 main.go:832: [Adream] Method: POST
+2026/07/07 17:45:51 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:45:51 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/07 17:45:51 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:45:51 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:45:51 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/07 17:45:51 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/07 17:45:51 main.go:556: [installOS] stopping VM...
+2026/07/07 17:45:55 main.go:559: [installOS] VM stopped
+2026/07/07 17:45:55 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:45:59 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:45:59 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:46:01 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:46:01 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg13.iso
+2026/07/07 17:46:01 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:46:03 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:46:03 main.go:643: [installOS] starting VM...
+2026/07/07 17:46:09 main.go:655: [installOS] completed successfully
+2026/07/07 17:46:09 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:46:09 main.go:832: [Adream] Method: POST
+2026/07/07 17:46:09 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:46:09 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107166/147258 ip:192.168.198.21 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.21$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg12.vhdx vpsname:ceshihg12]
+2026/07/07 17:46:09 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:46:09 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:46:09 main.go:535: [installOS] start: name=ceshihg12 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg12.vhdx ip=192.168.198.21
+2026/07/07 17:46:09 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/07 17:46:09 main.go:556: [installOS] stopping VM...
+2026/07/07 17:46:13 main.go:559: [installOS] VM stopped
+2026/07/07 17:46:13 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:46:16 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:46:17 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:46:18 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:46:18 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg12.iso
+2026/07/07 17:46:18 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:46:20 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:46:20 main.go:643: [installOS] starting VM...
+2026/07/07 17:46:26 main.go:655: [installOS] completed successfully
+2026/07/07 17:46:26 main.go:831: [Adream] URL: /Adream.dll?VPSOP
+2026/07/07 17:46:26 main.go:832: [Adream] Method: POST
+2026/07/07 17:46:26 main.go:833: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 17:46:26 main.go:834: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391126036/123789 ip:192.168.198.18 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.18$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg11.vhdx vpsname:ceshihg11]
+2026/07/07 17:46:26 main.go:835: [Adream] Query: VPSOP
+2026/07/07 17:46:26 main.go:857: [Adream] act=installos id= cpdomain=
+2026/07/07 17:46:26 main.go:535: [installOS] start: name=ceshihg11 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg11.vhdx ip=192.168.198.18
+2026/07/07 17:46:26 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/07 17:46:26 main.go:556: [installOS] stopping VM...
+2026/07/07 17:46:30 main.go:559: [installOS] VM stopped
+2026/07/07 17:46:30 main.go:578: [installOS] replacing system disk...
+2026/07/07 17:46:33 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/07 17:46:33 main.go:588: [installOS] building ip.iso...
+2026/07/07 17:46:34 main.go:616: [installOS] build ip.iso via Python failed: exit status 1, trying Go implementation
+2026/07/07 17:46:34 main.go:622: [installOS] ip.iso built (Go): D:\vhd\ipiso\ceshihg11.iso
+2026/07/07 17:46:34 main.go:630: [installOS] mounting iso to VM...
+2026/07/07 17:46:36 main.go:635: [installOS] iso mounted successfully
+2026/07/07 17:46:36 main.go:643: [installOS] starting VM...
+2026/07/07 17:46:42 main.go:655: [installOS] completed successfully
+2026/07/07 18:14:21 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/07 18:14:21 main.go:1650: fk150 starting on :82
+2026/07/07 18:14:21 main.go:1651:   VHD Path:      D:\vhd
+2026/07/07 18:14:21 main.go:1652:   Template Path: D:\mupan
+2026/07/07 18:14:21 main.go:1653:   Default Net:   nat
+2026/07/07 18:15:01 main.go:816: [Adream] URL: /Adream.dll
+2026/07/07 18:15:01 main.go:817: [Adream] Method: POST
+2026/07/07 18:15:01 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/07 18:15:01 main.go:819: [Adream] Body params: map[act:verify adslinfo:NULL id:1 iparycon:NULL]
+2026/07/07 18:15:01 main.go:820: [Adream] Query: 
+2026/07/07 18:15:01 main.go:842: [Adream] act=verify id=1 cpdomain=
+2026/07/07 18:19:03 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/07 18:19:03 main.go:1650: fk150 starting on :82
+2026/07/07 18:19:03 main.go:1651:   VHD Path:      D:\vhd
+2026/07/07 18:19:03 main.go:1652:   Template Path: D:\mupan
+2026/07/07 18:19:03 main.go:1653:   Default Net:   nat
+2026/07/08 07:58:07 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 07:58:07 main.go:817: [Adream] Method: POST
+2026/07/08 07:58:07 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 07:58:07 main.go:819: [Adream] Body params: map[VPSOP: act:action action:turnoff vpsname:hgceshi1]
+2026/07/08 07:58:07 main.go:820: [Adream] Query: VPSOP
+2026/07/08 07:58:07 main.go:842: [Adream] act=turnoff id= cpdomain=
+2026/07/08 07:58:19 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 07:58:19 main.go:817: [Adream] Method: POST
+2026/07/08 07:58:19 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 07:58:19 main.go:819: [Adream] Body params: map[VPSOP: act:action action:turnoff vpsname:ceshigh1]
+2026/07/08 07:58:19 main.go:820: [Adream] Query: VPSOP
+2026/07/08 07:58:19 main.go:842: [Adream] act=turnoff id= cpdomain=
+2026/07/08 07:58:20 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 07:58:20 main.go:817: [Adream] Method: POST
+2026/07/08 07:58:20 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 07:58:20 main.go:819: [Adream] Body params: map[VPSOP: act:delvps backupdir:e:\vhdbackup\ vhdpath:d:\vhd\ceshigh1.vhdx vpsname:ceshigh1]
+2026/07/08 07:58:20 main.go:820: [Adream] Query: VPSOP
+2026/07/08 07:58:20 main.go:842: [Adream] act=delvps id= cpdomain=
+2026/07/08 07:58:20 main.go:431: [delvps] start name=ceshigh1 vhdpath=d:\vhd\ceshigh1.vhdx
+2026/07/08 07:58:22 main.go:439: [delvps] VM disk paths from VM: ""
+2026/07/08 07:58:23 main.go:446: [delvps] VM removed
+2026/07/08 07:58:23 main.go:497: [delvps] deleted file: d:\vhd\ceshigh1.vhdx
+2026/07/08 07:58:23 main.go:497: [delvps] deleted file: d:\vhd\ceshigh1-2.vhdx
+2026/07/08 07:58:23 main.go:504: [delvps] done name=ceshigh1
+2026/07/08 08:01:48 main.go:816: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/08 08:01:48 main.go:817: [Adream] Method: POST
+2026/07/08 08:01:48 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 08:01:48 main.go:819: [Adream] Body params: map[ShowAllDrive: act:IWEBMSG]
+2026/07/08 08:01:48 main.go:820: [Adream] Query: ShowAllDrive
+2026/07/08 08:01:48 main.go:842: [Adream] act=iwebmsg id= cpdomain=
+2026/07/08 08:01:49 main.go:816: [Adream] URL: /Adream.dll?ShowAllDrive
+2026/07/08 08:01:49 main.go:817: [Adream] Method: POST
+2026/07/08 08:01:49 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 08:01:49 main.go:819: [Adream] Body params: map[ShowAllDrive: act:RAM]
+2026/07/08 08:01:49 main.go:820: [Adream] Query: ShowAllDrive
+2026/07/08 08:01:49 main.go:842: [Adream] act=ram id= cpdomain=
+2026/07/08 10:38:46 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 10:38:46 main.go:817: [Adream] Method: POST
+2026/07/08 10:38:46 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 10:38:46 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win7-64.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/08 10:38:46 main.go:820: [Adream] Query: VPSOP
+2026/07/08 10:38:46 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 10:38:46 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\win7-64.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/08 10:38:46 main.go:553: [installOS] template resolved: d:\mupan\win7-64.vhdx
+2026/07/08 10:38:46 main.go:556: [installOS] stopping VM...
+2026/07/08 10:38:50 main.go:559: [installOS] VM stopped
+2026/07/08 10:38:50 main.go:578: [installOS] replacing system disk...
+2026/07/08 10:38:53 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 10:38:53 main.go:588: [installOS] building ip.iso...
+2026/07/08 10:38:53 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg13.iso
+2026/07/08 10:38:53 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 10:38:56 main.go:607: [installOS] iso mounted successfully
+2026/07/08 10:38:56 main.go:615: [installOS] starting VM...
+2026/07/08 10:39:01 main.go:627: [installOS] completed successfully
+2026/07/08 11:50:02 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/08 11:50:02 main.go:1650: fk150 starting on :82
+2026/07/08 11:50:02 main.go:1651:   VHD Path:      D:\vhd
+2026/07/08 11:50:02 main.go:1652:   Template Path: D:\mupan
+2026/07/08 11:50:02 main.go:1653:   Default Net:   nat
+2026/07/08 11:50:25 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 11:50:25 main.go:817: [Adream] Method: POST
+2026/07/08 11:50:25 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 11:50:25 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/08 11:50:25 main.go:820: [Adream] Query: VPSOP
+2026/07/08 11:50:25 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 11:50:25 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/08 11:50:25 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/08 11:50:25 main.go:556: [installOS] stopping VM...
+2026/07/08 11:50:30 main.go:559: [installOS] VM stopped
+2026/07/08 11:50:30 main.go:578: [installOS] replacing system disk...
+2026/07/08 11:50:34 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 11:50:35 main.go:588: [installOS] building ip.iso...
+2026/07/08 11:50:35 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg13.iso
+2026/07/08 11:50:35 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 11:50:37 main.go:607: [installOS] iso mounted successfully
+2026/07/08 11:50:37 main.go:615: [installOS] starting VM...
+2026/07/08 11:50:43 main.go:627: [installOS] completed successfully
+2026/07/08 11:53:48 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/08 11:53:48 main.go:1650: fk150 starting on :82
+2026/07/08 11:53:48 main.go:1651:   VHD Path:      D:\vhd
+2026/07/08 11:53:48 main.go:1652:   Template Path: D:\mupan
+2026/07/08 11:53:48 main.go:1653:   Default Net:   nat
+2026/07/08 11:54:01 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 11:54:01 main.go:817: [Adream] Method: POST
+2026/07/08 11:54:01 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 11:54:01 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/08 11:54:01 main.go:820: [Adream] Query: VPSOP
+2026/07/08 11:54:01 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 11:54:01 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/08 11:54:01 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/08 11:54:01 main.go:556: [installOS] stopping VM...
+2026/07/08 11:54:05 main.go:559: [installOS] VM stopped
+2026/07/08 11:54:05 main.go:578: [installOS] replacing system disk...
+2026/07/08 11:54:09 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 11:54:09 main.go:588: [installOS] building ip.iso...
+2026/07/08 11:54:09 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg13.iso
+2026/07/08 11:54:09 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 11:54:12 main.go:607: [installOS] iso mounted successfully
+2026/07/08 11:54:12 main.go:615: [installOS] starting VM...
+2026/07/08 11:54:18 main.go:627: [installOS] completed successfully
+2026/07/08 11:54:50 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 11:54:50 main.go:817: [Adream] Method: POST
+2026/07/08 11:54:50 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 11:54:50 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107166/147258 ip:192.168.198.21 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.21$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\ubuntu22.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg12.vhdx vpsname:ceshihg12]
+2026/07/08 11:54:50 main.go:820: [Adream] Query: VPSOP
+2026/07/08 11:54:50 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 11:54:50 main.go:535: [installOS] start: name=ceshihg12 template=d:\mupan\ubuntu22.vhdx vhd=d:\vhd\ceshihg12.vhdx ip=192.168.198.21
+2026/07/08 11:54:50 main.go:553: [installOS] template resolved: d:\mupan\ubuntu22.vhdx
+2026/07/08 11:54:50 main.go:556: [installOS] stopping VM...
+2026/07/08 11:54:54 main.go:559: [installOS] VM stopped
+2026/07/08 11:54:54 main.go:578: [installOS] replacing system disk...
+2026/07/08 11:54:57 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 11:54:58 main.go:588: [installOS] building ip.iso...
+2026/07/08 11:54:58 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg12.iso
+2026/07/08 11:54:58 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 11:55:01 main.go:607: [installOS] iso mounted successfully
+2026/07/08 11:55:01 main.go:615: [installOS] starting VM...
+2026/07/08 11:55:07 main.go:627: [installOS] completed successfully
+2026/07/08 11:55:21 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 11:55:21 main.go:817: [Adream] Method: POST
+2026/07/08 11:55:21 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 11:55:21 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391126036/123789 ip:192.168.198.18 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.18$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\win10.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg11.vhdx vpsname:ceshihg11]
+2026/07/08 11:55:21 main.go:820: [Adream] Query: VPSOP
+2026/07/08 11:55:21 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 11:55:21 main.go:535: [installOS] start: name=ceshihg11 template=d:\mupan\win10.vhdx vhd=d:\vhd\ceshihg11.vhdx ip=192.168.198.18
+2026/07/08 11:55:21 main.go:553: [installOS] template resolved: d:\mupan\win10.vhdx
+2026/07/08 11:55:21 main.go:556: [installOS] stopping VM...
+2026/07/08 11:55:25 main.go:559: [installOS] VM stopped
+2026/07/08 11:55:25 main.go:578: [installOS] replacing system disk...
+2026/07/08 11:55:29 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 11:55:29 main.go:588: [installOS] building ip.iso...
+2026/07/08 11:55:29 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg11.iso
+2026/07/08 11:55:29 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 11:55:32 main.go:607: [installOS] iso mounted successfully
+2026/07/08 11:55:32 main.go:615: [installOS] starting VM...
+2026/07/08 11:55:38 main.go:627: [installOS] completed successfully
+2026/07/08 12:36:38 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/08 12:36:38 main.go:1650: fk150 starting on :82
+2026/07/08 12:36:38 main.go:1651:   VHD Path:      D:\vhd
+2026/07/08 12:36:38 main.go:1652:   Template Path: D:\mupan
+2026/07/08 12:36:38 main.go:1653:   Default Net:   nat
+2026/07/08 12:36:57 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 12:36:57 main.go:817: [Adream] Method: POST
+2026/07/08 12:36:57 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 12:36:57 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107166/147258 ip:192.168.198.21 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.21$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg12.vhdx vpsname:ceshihg12]
+2026/07/08 12:36:57 main.go:820: [Adream] Query: VPSOP
+2026/07/08 12:36:57 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 12:36:57 main.go:535: [installOS] start: name=ceshihg12 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg12.vhdx ip=192.168.198.21
+2026/07/08 12:36:57 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/08 12:36:57 main.go:556: [installOS] stopping VM...
+2026/07/08 12:37:01 main.go:559: [installOS] VM stopped
+2026/07/08 12:37:01 main.go:578: [installOS] replacing system disk...
+2026/07/08 12:37:05 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 12:37:06 main.go:588: [installOS] building ip.iso...
+2026/07/08 12:37:06 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg12.iso
+2026/07/08 12:37:06 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 12:37:09 main.go:607: [installOS] iso mounted successfully
+2026/07/08 12:37:09 main.go:615: [installOS] starting VM...
+2026/07/08 12:37:14 main.go:627: [installOS] completed successfully
+2026/07/08 12:59:55 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 12:59:55 main.go:817: [Adream] Method: POST
+2026/07/08 12:59:55 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 12:59:55 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/08 12:59:55 main.go:820: [Adream] Query: VPSOP
+2026/07/08 12:59:55 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 12:59:55 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/08 12:59:55 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/08 12:59:55 main.go:556: [installOS] stopping VM...
+2026/07/08 12:59:59 main.go:559: [installOS] VM stopped
+2026/07/08 12:59:59 main.go:578: [installOS] replacing system disk...
+2026/07/08 13:00:03 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 13:00:03 main.go:588: [installOS] building ip.iso...
+2026/07/08 13:00:03 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg13.iso
+2026/07/08 13:00:03 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 13:00:05 main.go:607: [installOS] iso mounted successfully
+2026/07/08 13:00:05 main.go:615: [installOS] starting VM...
+2026/07/08 13:00:11 main.go:627: [installOS] completed successfully
+2026/07/08 14:02:26 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/08 14:02:26 main.go:1650: fk150 starting on :82
+2026/07/08 14:02:26 main.go:1651:   VHD Path:      D:\vhd
+2026/07/08 14:02:26 main.go:1652:   Template Path: D:\mupan
+2026/07/08 14:02:26 main.go:1653:   Default Net:   nat
+2026/07/08 14:07:25 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 14:07:25 main.go:817: [Adream] Method: POST
+2026/07/08 14:07:25 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 14:07:25 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107427/123321 ip:192.168.198.24 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.24$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg13.vhdx vpsname:ceshihg13]
+2026/07/08 14:07:25 main.go:820: [Adream] Query: VPSOP
+2026/07/08 14:07:25 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 14:07:25 main.go:535: [installOS] start: name=ceshihg13 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg13.vhdx ip=192.168.198.24
+2026/07/08 14:07:25 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/08 14:07:25 main.go:556: [installOS] stopping VM...
+2026/07/08 14:07:29 main.go:559: [installOS] VM stopped
+2026/07/08 14:07:29 main.go:578: [installOS] replacing system disk...
+2026/07/08 14:07:33 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 14:07:34 main.go:588: [installOS] building ip.iso...
+2026/07/08 14:07:34 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg13.iso
+2026/07/08 14:07:34 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 14:07:36 main.go:607: [installOS] iso mounted successfully
+2026/07/08 14:07:36 main.go:615: [installOS] starting VM...
+2026/07/08 14:07:42 main.go:627: [installOS] completed successfully
+2026/07/08 14:12:10 main.go:816: [Adream] URL: /Adream.dll?VPSOP
+2026/07/08 14:12:10 main.go:817: [Adream] Method: POST
+2026/07/08 14:12:10 main.go:818: [Adream] ContentType: application/x-www-form-urlencoded
+2026/07/08 14:12:10 main.go:819: [Adream] Body params: map[VPSOP: act:installos adslinfo:071391107166/147258 ip:192.168.198.21 ip2:0 ip2dns1:0 ip2dns2:0 ip2gateway:0 ip2mask:0 iparycon:192.168.198.21$255.255.255.0$192.168.198.1$223.5.5.5$223.6.6.6$NULL$adsl# ipdns1:223.5.5.5 ipdns2:223.6.6.6 ipgateway:192.168.198.1 ipmask:255.255.255.0 maxspace:40 oridir:d:\mupan\centos7.6.vhdx password:52chikfc portend:0 portstart:0 todir:d:\vhd\ceshihg12.vhdx vpsname:ceshihg12]
+2026/07/08 14:12:10 main.go:820: [Adream] Query: VPSOP
+2026/07/08 14:12:10 main.go:842: [Adream] act=installos id= cpdomain=
+2026/07/08 14:12:10 main.go:535: [installOS] start: name=ceshihg12 template=d:\mupan\centos7.6.vhdx vhd=d:\vhd\ceshihg12.vhdx ip=192.168.198.21
+2026/07/08 14:12:10 main.go:553: [installOS] template resolved: d:\mupan\centos7.6.vhdx
+2026/07/08 14:12:10 main.go:556: [installOS] stopping VM...
+2026/07/08 14:12:14 main.go:559: [installOS] VM stopped
+2026/07/08 14:12:14 main.go:578: [installOS] replacing system disk...
+2026/07/08 14:12:17 main.go:583: [installOS] disk replaced, granting permissions...
+2026/07/08 14:12:18 main.go:588: [installOS] building ip.iso...
+2026/07/08 14:12:18 main.go:597: [installOS] ip.iso built: D:\vhd\ipiso\ceshihg12.iso
+2026/07/08 14:12:18 main.go:602: [installOS] mounting iso to VM...
+2026/07/08 14:12:20 main.go:607: [installOS] iso mounted successfully
+2026/07/08 14:12:20 main.go:615: [installOS] starting VM...
+2026/07/08 14:12:26 main.go:627: [installOS] completed successfully
+2026/07/08 14:13:48 main.go:56: Config loaded: port=82 vhd=D:\vhd template=D:\mupan
+2026/07/08 14:13:48 main.go:1650: fk150 starting on :82
+2026/07/08 14:13:48 main.go:1651:   VHD Path:      D:\vhd
+2026/07/08 14:13:48 main.go:1652:   Template Path: D:\mupan
+2026/07/08 14:13:48 main.go:1653:   Default Net:   nat
